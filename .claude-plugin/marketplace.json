@@ -1,16 +1,21 @@
 {
-  "name": "vrd",
-  "owner": { "name": "Stjepan Buljat" },
+  "name": "getdiby",
+  "owner": { "name": "getdiby" },
   "metadata": {
-    "description": "VRD: Visual Requirements Doc. Show, Don't Spec."
+    "description": "Agent skills. The first one is VRD: Visual Requirements Doc. Show, Don't Spec.",
+    "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "vrd",
       "source": "./",
+      "strict": false,
+      "skills": ["./skills/vrd"],
       "description": "Draw a VRD instead of writing a PRD: real screens for every platform, in your app's own look, each tied to its tickets.",
       "version": "0.1.0",
       "license": "MIT",
+      "homepage": "https://github.com/getdiby/agent-skills",
+      "repository": "https://github.com/getdiby/agent-skills",
       "category": "productivity",
       "keywords": ["vrd", "prd", "spec", "requirements", "storyboard", "mockups", "design-system"]
     }

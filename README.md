@@ -21,14 +21,14 @@ It is an [Agent Skill](https://agentskills.io). Your coding agent reads your cod
 In Claude Code:
 
 ```
-/plugin marketplace add sbuljat/vrd
-/plugin install vrd@vrd
+/plugin marketplace add getdiby/agent-skills
+/plugin install vrd@getdiby
 ```
 
 With any agent that reads Agent Skills:
 
 ```bash
-npx skills add sbuljat/vrd
+npx skills add getdiby/agent-skills --skill vrd
 ```
 
 Or copy `skills/vrd` into your agent's skills folder, for example `.claude/skills/vrd`.
@@ -49,6 +49,7 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. The first time, th
 | `skills/vrd/templates/VRD.html` | The page: THEME, KIT, FEATURE and RENDER blocks, with a made-up worked example |
 | `skills/vrd/scripts/apply-theme.mjs` | Copies `theme.js` into every VRD of a project |
 | `examples/fernway/` | A small made-up design system and the `theme.js` read from it |
+| `.claude-plugin/marketplace.json` | Lists each skill of this repo as its own Claude Code plugin |
 
 ## License
 
