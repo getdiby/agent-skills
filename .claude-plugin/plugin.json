@@ -1,0 +1,10 @@
+{
+  "name": "vrd",
+  "version": "0.1.0",
+  "description": "VRD: Visual Requirements Doc. Don't write a PRD, draw a VRD: one page of real screen mockups for every platform, in your app's own look, each tied to its tickets.",
+  "author": { "name": "Stjepan Buljat" },
+  "homepage": "https://github.com/sbuljat/vrd",
+  "repository": "https://github.com/sbuljat/vrd",
+  "license": "MIT",
+  "keywords": ["vrd", "prd", "spec", "requirements", "storyboard", "mockups", "design-system"]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fern_primary">#FF2F7D4F</color>
+    <color name="fern_on_primary">#FFFFFFFF</color>
+    <color name="fern_background">#FFFBFAF5</color>
+    <color name="fern_surface_container">#FFEEF1E6</color>
+    <color name="fern_outline">#FFDDE3D3</color>
+</resources>
