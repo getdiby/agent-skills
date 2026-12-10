@@ -4,17 +4,18 @@
 
 Don't write a PRD. Draw a VRD.
 
-![The storyboard of a VRD: every screen of a feature in story order, in the app's own look, with a tab per platform](docs/screenshot.png)
+![The top of a VRD: a headline, a TL;DR with a status line, and a small flow diagram](docs/hero.png)
 
 A VRD is one HTML page per feature. The team reviews pictures, not paragraphs.
 
+- **A TL;DR first.** Why, what, in scope, not now: one line each. The page adds a status line by itself: what is built, what is missing, how many questions are open.
+- **Watch the flow.** A player shows one screen at a time, with a short note beside it, and steps on by itself.
 - **The storyboard.** Real screen mockups for every platform, in story order, with a tab per platform.
 - **Your app's look.** The screens use your own design system: colors, font, radius, buttons, nav bars.
 - **Every screen tied to its tickets.** Click a screen to see what changes, its status and its ticket.
 - **Gaps counted.** A change the screens need that no ticket lists turns red. The ticket board counts them: "3 missing".
-- **Decisions and open questions** as small tiles and folds, not essays.
 
-It is an [Agent Skill](https://agentskills.io). Your coding agent reads your code and your design system, then draws the page. One file, no build step, no framework: open it in any browser.
+It is an [Agent Skill](https://agentskills.io). Your coding agent reads your code and your design system, then draws the page. One file, no build step, no framework: open it in a current browser (Chrome 123, Safari 17.5, Firefox 126 or newer).
 
 ## Install
 
@@ -39,16 +40,62 @@ Or copy `skills/vrd` into your agent's skills folder, for example `.claude/skill
 /vrd plant sitter
 ```
 
-Installed as a Claude Code plugin, the command is `/vrd:vrd`. The first time, the agent reads your design system and saves it as `docs/vrd/theme.js`, so every VRD looks like your app. Each VRD lands in `docs/vrd/<feature>.html`. Ask again to update the same page: one VRD per feature.
+Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just ask: "Draw a VRD for the plant sitter feature."
+
+1. The first time, the agent reads your design system and saves it as `docs/vrd/theme.js`.
+2. It reads the brief, the tickets and the code of every screen the feature touches, on every platform.
+3. It writes `docs/vrd/<feature>.html`. Ask again later to update the same page: one VRD per feature.
+
+## Example: Plant sitter in Fernway
+
+[examples/fernway](examples/fernway) is a small made-up plant care app with a web app, an iOS app and an Android app. The feature: a friend waters your plants while you travel.
+
+**What goes in:**
+
+| From the app | Becomes |
+| --- | --- |
+| `globals.css`, the button and card, the iOS and Android colors | The look of every screen in the VRD |
+| Today's screens: `page.tsx`, `HomeView.swift`, `HomeScreen.kt` | "Built", "Partly built" and "Stays as today" on each screen |
+| The spec: problem, scope, decisions, tickets, questions | The TL;DR, the ticket board, the decision tiles, the questions |
+
+**What comes out:** [plant-sitter.html](examples/fernway/docs/vrd/plant-sitter.html). Download it and open it in a browser.
+
+**How to read it**, top to bottom:
+
+1. **TL;DR.** The feature in 4 lines. The status line says: 1 of 25 changes built, 7 missing from tickets, 4 open questions.
+2. **Watch the flow.** 12 steps, from "Noor starts a sitting" to "Noor sees the photo".
+3. **Tabs.** Whole flow, Web, iOS, Android. The bar under each tab shows how much is built.
+4. **Click a screen.** It opens large, with what changes, the status and the ticket.
+
+![A screen opened large: Android asks for contact access, a change that no ticket lists yet](docs/screen.png)
+
+The red line in this screen is a gap: Android must ask for contact access, and the FERN-45 ticket does not say so. The board counts it: "FERN-45 · 3 missing".
+
+5. **Tickets.** Done, Next, Later, each with its "N missing" count.
+6. **Decisions and open questions.** Small tiles and folds, not essays.
+
+[examples/fernway/README.md](examples/fernway/README.md) shows which line of code made which status.
+
+## The same page in every app
+
+Every VRD in every project is the same template. Only two blocks change: THEME (your app's look, once per project) and FEATURE (the feature's data). [scripts/vrd.mjs](skills/vrd/scripts/vrd.mjs) keeps it that way:
+
+```bash
+node skills/vrd/scripts/vrd.mjs new docs/vrd/plant-sitter.html --theme docs/vrd/theme.js
+node skills/vrd/scripts/vrd.mjs sync docs/vrd/*.html --theme docs/vrd/theme.js
+node skills/vrd/scripts/vrd.mjs check docs/vrd/*.html --theme docs/vrd/theme.js
+```
+
+`new` makes a page, and `sync` moves old pages to the current template. `check` runs the page's own data check and every mock in Node, so an agent without a browser still finds a broken page. It also fails when a page drifted from the template.
 
 ## Inside
 
 | Path | What |
 | --- | --- |
 | `skills/vrd/SKILL.md` | The steps and rules the agent follows |
-| `skills/vrd/templates/VRD.html` | The page: THEME, KIT, FEATURE and RENDER blocks, with a made-up worked example |
-| `skills/vrd/scripts/apply-theme.mjs` | Copies `theme.js` into every VRD of a project |
-| `examples/fernway/` | A small made-up design system and the `theme.js` read from it |
+| `skills/vrd/templates/VRD.html` | The page: THEME, KIT, FEATURE and RENDER blocks, with a worked example |
+| `skills/vrd/scripts/vrd.mjs` | Makes, updates and checks VRD pages |
+| `examples/fernway/` | The demo app, its spec, its `theme.js` and its VRD |
 | `.claude-plugin/marketplace.json` | Lists each skill of this repo as its own Claude Code plugin |
 
 ## License
