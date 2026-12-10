@@ -1,5 +1,5 @@
-// Fernway's look for every VRD, read once from its design system. Copy it into each VRD's THEME block:
-// node skills/vrd/scripts/apply-theme.mjs docs/vrd/theme.js docs/vrd/*.html
+// Fernway's look for every VRD, read once from its design system. Put it into every VRD of the project:
+// node <vrd skill>/scripts/vrd.mjs sync docs/vrd/*.html --theme docs/vrd/theme.js
 const THEME={
   source:"app/globals.css, components/ui/button.tsx and card.tsx, the iOS AccentColor and Android colors.xml",
   app:{name:"Fernway",mark:"F"},
