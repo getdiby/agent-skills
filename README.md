@@ -67,7 +67,7 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 
 **How to read it**, top to bottom:
 
-1. **TL;DR.** The feature in 4 lines: why, what, in scope, not now.
+1. **The top.** One line says the product, the VRD's version, its author and the date: Lunchbell · v3 · Nora Lind · 11 Dec 2026. Then the TL;DR: the feature in 4 lines, why, what, in scope, not now.
 2. **Play the flow as.** Pick a person: the whole flow (12 screens), the host (Mia, 7), the guests (6) or the restaurant (1). The guests' journey starts in the team chat, goes to the web page, and ends with "What if Leo goes over €15?". The bar on top shows how far you are.
 
 ![Playing the flow as the guests: screen 2 of 6, Leo opens the link on the web, with what changes beside it](docs/play.png)

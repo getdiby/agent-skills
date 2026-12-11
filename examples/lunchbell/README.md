@@ -1,6 +1,6 @@
 # Lunchbell: the demo app
 
-Lunchbell is a made-up food delivery app. It has a web site, an iOS app, an Android app, and a tablet app for restaurants. It is here to show what VRD reads and what it draws. Only the files a VRD reads are here, so it does not build.
+Lunchbell is a made-up food delivery app, and its people are made up too. It has a web site, an iOS app, an Android app, and a tablet app for restaurants. It is here to show what VRD reads and what it draws. Only the files a VRD reads are here, so it does not build.
 
 **The feature:** Group order. One person orders lunch for the whole team, and pays once.
 
