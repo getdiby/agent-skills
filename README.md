@@ -8,6 +8,8 @@ Don't write a PRD. Draw a VRD.
 
 A VRD is one HTML page per feature. The team reviews pictures, not paragraphs.
 
+**[See the live example →](https://getdiby.github.io/agent-skills/examples/lunchbell/docs/vrd/group-order.html)**
+
 - **A TL;DR first.** Why, what, in scope, not now: one line each. The page adds a status line by itself: what is built, what is missing, how many questions are open.
 - **Watch the flow.** A player shows one screen at a time, with a short note beside it, and steps on by itself.
 - **The storyboard.** Real screen mockups for every platform, in story order, with a tab per platform.
@@ -60,7 +62,7 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 | Today's screens: `RestaurantView.swift`, `GroupOrderSetupView.swift`, `CheckoutView.swift`, `RestaurantScreen.kt`, the web and tablet pages | "Built", "Partly built" and "Stays as today" on each screen |
 | The spec: problem, scope, decisions, tickets, questions | The TL;DR, the ticket board, the decision tiles, the questions |
 
-**What comes out:** [group-order.html](examples/lunchbell/docs/vrd/group-order.html). Download it and open it in a browser.
+**What comes out:** [the group order VRD](https://getdiby.github.io/agent-skills/examples/lunchbell/docs/vrd/group-order.html), live in your browser. The file is [group-order.html](examples/lunchbell/docs/vrd/group-order.html).
 
 **How to read it**, top to bottom:
 
@@ -76,7 +78,7 @@ The red line in this screen is a gap: each bag needs a name label, and the LB-26
 5. **Tickets.** Done, Next, Later, each with its "N missing" count.
 6. **Decisions and open questions.** Small tiles and folds, not essays.
 
-**The same VRD before tickets:** [group-order-before-tickets.html](examples/lunchbell/stages/group-order-before-tickets.html). This is the page on day one, when the team only had to agree on the idea. The board lists the changes from the screens, by platform, instead of tickets. In a real project it is one file that you update. The example keeps both, so you can compare.
+**The same VRD before tickets:** [open it live](https://getdiby.github.io/agent-skills/examples/lunchbell/stages/group-order-before-tickets.html), or read [the file](examples/lunchbell/stages/group-order-before-tickets.html). This is the page on day one, when the team only had to agree on the idea. The board lists the changes from the screens, by platform, instead of tickets. In a real project it is one file that you update. The example keeps both, so you can compare.
 
 ![The board before tickets: Done, Next and Later, with the changes from the screens grouped by platform](docs/work.png)
 
