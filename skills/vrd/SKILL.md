@@ -3,7 +3,7 @@ name: vrd
 description: Draw a VRD (Visual Requirements Doc), a one-page, pictures-first replacement for a PRD. It shows real screen mockups for every platform in story order, in the app's own look. Tickets are optional: once they exist, it ties each change to its ticket and counts the changes no ticket covers. Use when asked for a VRD, a storyboard, a visual spec or a visual PRD; to plan, review or explain a feature with pictures; or to update an existing VRD.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # VRD: Visual Requirements Doc
