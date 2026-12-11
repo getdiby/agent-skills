@@ -20,8 +20,8 @@ Lunchbell is a made-up food delivery app. It has a web site, an iOS app, an Andr
 | File | What it is |
 | --- | --- |
 | [docs/vrd/theme.js](docs/vrd/theme.js) | Lunchbell's look, read once. Every VRD of the project uses it. |
-| [docs/vrd/group-order.html](docs/vrd/group-order.html) | The VRD, with tickets. Open it in a browser. |
-| [stages/group-order-before-tickets.html](stages/group-order-before-tickets.html) | The same VRD on day one, before there were tickets |
+| [docs/vrd/group-order.html](docs/vrd/group-order.html) | The VRD, with tickets. [Open it live](https://getdiby.github.io/agent-skills/examples/lunchbell/docs/vrd/group-order.html). |
+| [stages/group-order-before-tickets.html](stages/group-order-before-tickets.html) | The same VRD on day one, before there were tickets. [Open it live](https://getdiby.github.io/agent-skills/examples/lunchbell/stages/group-order-before-tickets.html). |
 
 In a real project there is one VRD per feature, and you update it. The example keeps the early version so you can compare the two.
 
