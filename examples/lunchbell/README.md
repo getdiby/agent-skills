@@ -13,6 +13,7 @@ Lunchbell is a made-up food delivery app. It has a web site, an iOS app, an Andr
 | [RestaurantView.swift](ios/Lunchbell/Restaurant/RestaurantView.swift), [GroupOrderSetupView.swift](ios/Lunchbell/GroupOrder/GroupOrderSetupView.swift), [CheckoutView.swift](ios/Lunchbell/Checkout/CheckoutView.swift) | iOS today: the group order card is built, setup and checkout are partly built |
 | [RestaurantScreen.kt](android/app/src/main/java/example/lunchbell/restaurant/RestaurantScreen.kt) | Android today: the restaurant page, no group order yet |
 | [partners/app/orders/\[id\]/page.tsx](partners/app/orders/[id]/page.tsx) | The restaurant tablet today: one order, no names |
+| [CartStore.swift](ios/Lunchbell/Cart/CartStore.swift), [OrdersView.swift](ios/Lunchbell/Orders/OrdersView.swift), the promo code in [CheckoutView.swift](ios/Lunchbell/Checkout/CheckoutView.swift) | Features the app has today that the group order touches |
 | [docs/specs/group-order.md](docs/specs/group-order.md) | The problem, scope, decisions, tickets and open questions |
 
 ## What comes out
@@ -42,4 +43,7 @@ The template's worked example is this same feature, so the template is this page
 - `GroupOrderSetupView.swift` has the deadline picker but no cap, so step 2 says **Built** for one change and **To build** for the other.
 - `CheckoutView.swift` shows one line for the group, so "Checkout reads the group cart" is **Partly built**.
 - The tablet page lists dishes with no names. Each bag needs a name label, and LB-26 does not say so. Step 8 says **Missing from ticket**, and the LB-26 card says "1 missing".
+- `CartStore.swift` keeps one cart per person, so the group order overlaps with **the cart**: Mia may already have food in hers.
+- `CheckoutView.swift` takes one promo code, so it overlaps with **promo codes**: whose code counts?
+- `OrdersView.swift` has **Order again** on every past order. Nobody decided what it does on a group order, so that overlap is an open question.
 - `theme.js` gives Android round buttons and iOS and the web 12 px corners, because Material 3 buttons are round by default.

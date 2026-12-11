@@ -6,15 +6,17 @@ Don't write a PRD. Draw a VRD.
 
 ![The top of a VRD: a headline, a TL;DR with a status line, and a small flow diagram](docs/hero.png)
 
-A VRD is one HTML page per feature. The team reviews pictures, not paragraphs.
+A VRD is one HTML page per feature. The team reviews pictures, not paragraphs. Anyone should get it in 3 minutes.
 
 **[See the live example →](https://getdiby.github.io/agent-skills/examples/lunchbell/docs/vrd/group-order.html)**
 
 - **A TL;DR first.** Why, what, in scope, not now: one line each. The page adds a status line by itself: what is built, what is missing, how many questions are open.
 - **Watch the flow.** A player shows one screen at a time, with a short note beside it, and steps on by itself.
 - **The storyboard.** Real screen mockups for every platform, in story order, with a tab per platform.
+- **Each person's journey.** Pick a role, like the host or a guest, and see only that person's screens.
+- **Overlaps with what you have.** The features your app has today that this one touches, each with the plan or the open question.
 - **Your app's look.** The screens copy your design system: colors, font, radius, buttons, nav bars.
-- **A board of the work.** Done, Next, Later. Before there are tickets, it lists the changes from the screens: what is built or already there, and what needs work.
+- **A board of the work, one click away.** Done, Next, Later, in a pop-up, so the page stays short. Before there are tickets, it lists the changes from the screens: what is built or already there, and what needs work.
 - **Gaps counted, once there are tickets.** Each change links to its ticket. A change that no ticket lists turns red, and the board counts them: "3 missing".
 
 It is an [Agent Skill](https://agentskills.io). Your coding agent reads your code and your design system, then draws the page. One file, no build step, no framework: open it in a current browser (Chrome 123, Safari 17.5, Firefox 126 or newer).
@@ -61,26 +63,34 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 | `globals.css`, the button and card, the iOS and Android colors | The look of every screen in the VRD |
 | Today's screens: `RestaurantView.swift`, `GroupOrderSetupView.swift`, `CheckoutView.swift`, `RestaurantScreen.kt`, the web and tablet pages | "Built", "Partly built" and "Stays as today" on each screen |
 | The spec: problem, scope, decisions, tickets, questions | The TL;DR, the ticket board, the decision tiles, the questions |
+| Features the app has today: `CartStore.swift`, `OrdersView.swift`, the promo code in `CheckoutView.swift` | The overlaps: the cart, promo codes, Order again |
 
 **What comes out:** [the group order VRD](https://getdiby.github.io/agent-skills/examples/lunchbell/docs/vrd/group-order.html), live in your browser. The file is [group-order.html](examples/lunchbell/docs/vrd/group-order.html).
 
 **How to read it**, top to bottom:
 
-1. **TL;DR.** The feature in 4 lines. The status line says: 2 of 28 changes built, 4 missing from tickets, 3 open questions.
+1. **TL;DR.** The feature in 4 lines. The status line says: 2 of 28 changes built, 4 missing from tickets, 3 overlaps with what we have, 3 open questions.
 2. **Watch the flow.** 12 steps, from "Mia starts a group order" to "Who owes what", then two "What if" steps.
-3. **Tabs.** Whole flow, Web, iOS, Android, Restaurant tablet. The bar under each tab shows how much is built. The team chat is another company's app, so it gets no tab.
+3. **Who and where.** Pick a person to see their journey: the host (Mia, 7 screens), the guests (6) or the restaurant (1). The tabs pick a platform: Whole flow, Web, iOS, Android, Restaurant tablet. The bar under each tab shows how much is built. The team chat is another company's app, so it gets no tab.
+
+![The guests' journey: 6 screens, from the link in the team chat to the page that says the order closed](docs/journey.png)
+
 4. **Click a screen.** It opens large, with what changes, the status and the ticket.
 
 ![A screen opened large: the restaurant tablet shows one order grouped by person, and a change that no ticket lists yet](docs/screen.png)
 
-The red line in this screen is a gap: each bag needs a name label, and the LB-26 ticket does not say so. The board counts it: "LB-26 · 1 missing".
+The red line in this screen is a gap: each bag needs a name label, and the LB-26 ticket does not say so. The ticket board counts it: "LB-26 · 1 missing".
 
-5. **Tickets.** Done, Next, Later, each with its "N missing" count.
+5. **Overlaps with what we have.** The agent found 3 features the app already has that this one touches. Each has the plan for v1, or an open question for the review.
+
+![Three overlaps: the cart and promo codes have a plan; Order again has an open question](docs/overlaps.png)
+
 6. **Decisions and open questions.** Small tiles and folds, not essays.
+7. **Tickets.** Not on the page itself. The Tickets button opens the board: Done, Next, Later, each with its "N missing" count.
 
-**The same VRD before tickets:** [open it live](https://getdiby.github.io/agent-skills/examples/lunchbell/stages/group-order-before-tickets.html), or read [the file](examples/lunchbell/stages/group-order-before-tickets.html). This is the page on day one, when the team only had to agree on the idea. The board lists the changes from the screens, by platform, instead of tickets. In a real project it is one file that you update. The example keeps both, so you can compare.
+**The same VRD before tickets:** [open it live](https://getdiby.github.io/agent-skills/examples/lunchbell/stages/group-order-before-tickets.html), or read [the file](examples/lunchbell/stages/group-order-before-tickets.html). This is the page on day one, when the team only had to agree on the idea. Its Work board button lists the changes from the screens, by platform, instead of tickets. In a real project it is one file that you update. The example keeps both, so you can compare.
 
-![The board before tickets: Done, Next and Later, with the changes from the screens grouped by platform](docs/work.png)
+![The Work board before tickets: Done, Next and Later, with the changes from the screens grouped by platform](docs/work.png)
 
 [examples/lunchbell/README.md](examples/lunchbell/README.md) shows which line of code made which status.
 
