@@ -3,7 +3,7 @@ name: vrd
 description: Draw a VRD (Visual Requirements Doc), a one-page, pictures-first replacement for a PRD. It shows real screen mockups for every platform in story order, in the app's own look. Tickets are optional: once they exist, it ties each change to its ticket and counts the changes no ticket covers. Use when asked for a VRD, a storyboard, a visual spec or a visual PRD; to plan, review or explain a feature with pictures; or to update an existing VRD.
 license: MIT
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # VRD: Visual Requirements Doc
@@ -25,7 +25,7 @@ The template is [templates/VRD.html](templates/VRD.html). Its four script blocks
 | `FEATURE` | the feature's data and mocks | per feature |
 | `RENDER` | the code that draws the page | never |
 
-The worked example in FEATURE (Fernway, "Plant sitter") is made up. Replace it. The [Fernway example](https://github.com/getdiby/agent-skills/tree/main/examples/fernway) holds the small app it was drawn from, and the result.
+The worked example in FEATURE (Lunchbell, "Group order") is made up. Replace it. The [Lunchbell example](https://github.com/getdiby/agent-skills/tree/main/examples/lunchbell) holds the small app it was drawn from, and the result.
 
 [scripts/vrd.mjs](scripts/vrd.mjs) keeps every VRD on the same page, in every project. It needs Node 18 or newer. `<skill>` is the folder of this SKILL.md.
 
@@ -43,7 +43,7 @@ The worked example in FEATURE (Fernway, "Plant sitter") is made up. Replace it. 
 - **With tickets, a needed change that no ticket lists gets status `gap`.** Give it the ticket it belongs to. The board counts them per ticket as "N missing".
 - **One VRD per feature.** Update it. Never make a second document for the same feature.
 - **Same page in every project.** Change only THEME, FEATURE and the `<title>` and description in `<head>`. Never edit the CSS, KIT or RENDER of a page: change the template in the skill, then run `sync`.
-- **Text fields are HTML.** `<i>` and `<code>` work. Wrap text copied from code or a tracker in `esc()`, so `<PlantRow>` shows and does not vanish: `` `Reuse ${esc("<PlantRow>")} on Home` ``. Ticket ids, titles and labels are escaped for you.
+- **Text fields are HTML.** `<i>` and `<code>` work. Wrap text copied from code or a tracker in `esc()`, so `<DishRow>` shows and does not vanish: `` `Reuse ${esc("<DishRow>")} on the cart` ``. Ticket ids, titles and labels are escaped for you.
 - Only the screens wear the app's look. The page around them stays neutral.
 - Mock data is made up. No real customer names, emails, tokens or secrets.
 
@@ -77,7 +77,7 @@ If the project already has `docs/vrd/theme.js`, use it and go to step 2. Otherwi
 5. No design system at all: keep the template's neutral values. Set only `app`, `nav` and `source`.
 6. Save the block as `docs/vrd/theme.js` (or next to the project's other specs). It must be plain script, `const THEME={…};`, not a module. Every VRD of the project carries this same block, so they all look alike. After theme.js changes, run `sync` with `--theme`.
 
-The [Fernway example](https://github.com/getdiby/agent-skills/tree/main/examples/fernway) shows a small design system and the theme.js read from it.
+The [Lunchbell example](https://github.com/getdiby/agent-skills/tree/main/examples/lunchbell) shows a small design system and the theme.js read from it.
 
 ## Step 2: read the feature
 
@@ -102,7 +102,7 @@ Make the page with `new` (see the table above). Replace the whole FEATURE block,
 | `decisions` | `[[topic, decision, why]]`; the why shows on hover |
 | `later` | ideas with no ticket yet |
 | `ticketBase` | empty until there are tickets. The link pattern: `{id}` is the ticket id, `{n}` its last number. Linear `https://linear.app/<team>/issue/{id}` · Jira `https://<site>.atlassian.net/browse/{id}` · GitHub `https://github.com/<owner>/<repo>/issues/{n}` with ids like `#42` |
-| `tickets` | empty until there are tickets. `[{phase, items:[{id,title,short,status,label}]}]`. `phase` only groups them in the data; the board sorts by status. `status`: `done`, `progress`, `todo` or `later`. `label` shows on the card (like "In progress" or "After FERN-44"), unless it is Done, Next or Later. `short` replaces a long title. |
+| `tickets` | empty until there are tickets. `[{phase, items:[{id,title,short,status,label}]}]`. `phase` only groups them in the data; the board sorts by status. `status`: `done`, `progress`, `todo` or `later`. `label` shows on the card (like "In progress" or "After LB-24"), unless it is Done, Next or Later. `short` replaces a long title. |
 | `questions` | `[[question, where it stands, who]]` |
 | `sources` | the footer line |
 

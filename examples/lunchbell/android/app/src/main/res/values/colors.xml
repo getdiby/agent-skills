@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lunchbell_primary">#FFC9461D</color>
+    <color name="lunchbell_on_primary">#FFFFFFFF</color>
+    <color name="lunchbell_background">#FFFFF8F2</color>
+    <color name="lunchbell_surface_container">#FFFBEDE3</color>
+    <color name="lunchbell_outline">#FFF0E0D4</color>
+</resources>

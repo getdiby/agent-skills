@@ -1,0 +1,47 @@
+/* Lunchbell, a made-up app: the web design tokens (Tailwind v4 + shadcn style). */
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #fff8f2;
+  --foreground: #1f1a17;
+  --card: #ffffff;
+  --muted: #fbede3;
+  --muted-foreground: #7a6a60;
+  --border: #f0e0d4;
+  --primary: #c9461d;
+  --primary-foreground: #ffffff;
+  --success: #2e7d4f;
+  --warning: #b86e00;
+  --destructive: #b3261e;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #17120f;
+  --foreground: #f7eee8;
+  --card: #221b17;
+  --muted: #2b221d;
+  --muted-foreground: #b5a69c;
+  --border: #3a2f28;
+  --primary: #ff7a5c;
+  --primary-foreground: #1a0e0a;
+  --success: #5cc48a;
+  --warning: #f2b34c;
+  --destructive: #f07a6e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) + 4px);
+}
