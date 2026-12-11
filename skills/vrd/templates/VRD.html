@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="VRD 0.2.1">
-<title>Plant sitter</title>
-<meta name="description" content="VRD (Visual Requirements Doc) for Plant sitter: every screen in story order and per platform, each tied to its changes and tickets.">
+<meta name="generator" content="VRD 0.3.0">
+<title>Group order</title>
+<meta name="description" content="VRD (Visual Requirements Doc) for Group order: every screen in story order and per platform, each tied to its changes and tickets.">
 <style>
 /* PAGE FRAME: hero, storyboard, pop-up, ticket board, tiles. Neutral on purpose: only the screens wear the app's look.
    Violet (--vrd) is the reviewer's ink: arrows, the click ring and change notes. Do not edit per feature. */
@@ -13,6 +13,7 @@
 :root[data-scheme=light]{color-scheme:light}:root[data-scheme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+code{overflow-wrap:anywhere}
 a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1240px;margin-inline:auto}
 .kick{font-size:14px;color:var(--mute);margin:0 0 10px;font-weight:600}
@@ -309,14 +310,14 @@ a.tk:hover{border-color:var(--mute)}
 <script id="vrd-theme">
 const THEME={
   source:"the neutral look, no design system read yet",
-  app:{name:"Fernway",mark:"F"},
+  app:{name:"Lunchbell",mark:"L"},
   font:{family:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',url:"",heading:700},
   radius:{control:10,button:10,card:14},
   space:4,
   color:{
     light:{bg:"#ffffff",card:"#ffffff",surface:"#f4f4f5",text:"#18181b",muted:"#71717a",line:"#e4e4e7",primary:"#18181b",onPrimary:"#fafafa",ok:"#16a34a",warn:"#d97706",bad:"#dc2626"},
     dark:{bg:"#0b0b0d",card:"#18181b",surface:"#1f1f23",text:"#fafafa",muted:"#a1a1aa",line:"#2e2e33",primary:"#fafafa",onPrimary:"#18181b",ok:"#4ade80",warn:"#fbbf24",bad:"#f87171"}},
-  nav:{web:["Home","Plants","Sitters","Settings"],ios:["Home","Plants","Feed","Profile"],android:["Home","Plants","Feed","Profile"]},
+  nav:{web:["Restaurants","Orders","Account"],ios:["Home","Search","Orders","Account"],android:["Home","Search","Orders","Account"]},
   web:{},
   ios:{},
   android:{radius:{button:999}},
@@ -423,116 +424,119 @@ const{btn,hot,btns,card,list,row,field,badge,nav,push,toast,seg,photo,avatar,che
   steps[i].v.<platform> = {who, chg:[[what changes, status key from ST, [ticket ids]]], mock:()=>html}; main = the platform the Whole flow shows.
   Statuses: built, part, todo, gap (needed, but no ticket lists it), same (no work), later. Steps stay in chapter order. -->
 <script id="vrd-feature">
-const PLANTS=[["🪴","Monstera","Every 7 days"],["🌿","Pothos","Every 5 days"],["🌵","Snake plant","Every 14 days"],["🌱","Basil","Every 2 days"],["🍃","Calathea","Every 4 days"],["🌳","Fiddle fig","Every 7 days"]];
-const HOME=`${nav("Home")}${card(`${heading("Going away?")}${note("A friend can water your plants. They don't need the app.")}${btns(hot("Find a sitter"))}`)}${list(PLANTS.slice(0,3).map(([e,n,w])=>row(n,"Today",{lead:avatar(e),sub:w})),"Needs water soon")}`;
-const PICK=back=>`${nav("Plant sitter",back)}${note("Which plants need a sitter?")}${list(PLANTS.map(([e,n,w],k)=>row(n,check(k!==2),{lead:avatar(e),sub:w})))}${field("Away","12 – 21 Dec")}${btns(hot("Next","primary",{wide:true}))}`;
-const INVITE=(send=hot)=>`${nav("Invite a sitter","Back")}${field("Sitter's phone","+1 555 0142")}${field("Name","Sam")}${list([row("Plants","5"),row("Away","12 – 21 Dec"),row("Visits","4")],"Summary")}${btns(send("Send invite","primary",{wide:true}))}`;
-const SITTING=(state,tone,extra="")=>`${card(`<div class="a-row" style="padding:0"><span class="a-rl">${avatar("SA")}<span><b>Sam</b><small>12 – 21 Dec</small></span></span>${badge(state,tone)}</div>${extra}`)}`;
-const VISITS=list([row("Sat 14 Dec","Visit 1 of 4",{lead:avatar("💧"),sub:"3 plants · 1 photo"}),row("Tue 17 Dec","Next",{lead:avatar("🗓️")})],"Visits");
+const MENU=[["🍜","Pho bo","€12.50"],["🥢","Bun cha","€11.80"],["🍚","Com tam","€13.90"],["🥗","Papaya salad","€8.90"],["🥟","Spring rolls","€5.40"],["🧋","Iced tea","€3.20"]];
+const PEOPLE=[["MI","Mia","Com tam","€13.90"],["LE","Leo","Pho bo","€12.50"],["PR","Priya","Bun cha","€11.80"],["TO","Tom","Papaya salad, spring rolls","€14.30"]];
+const LINK="lunchbell.example/g/7QX2";
+const REST=cta=>`${nav("Pho Corner","Home")}${photo("🍜","Vietnamese · 25–35 min")}${cta}${list(MENU.slice(0,3).map(([e,n,p])=>row(n,p,{lead:avatar(e)})),"Popular")}`;
+const BANNER=card(`${heading("Lunch for the team?")}${note("Start a group order. Everyone adds their own food.")}${btns(hot("Start a group order"))}`);
+const SETUP=back=>`${nav("Group order",back)}${field("Restaurant","Pho Corner")}${field("Orders close at","11:30")}${field("Cap per person","€15")}${list([row("Who pays","Me, for everyone")])}${btns(hot("Start group order","primary",{wide:true}))}`;
+const GUEST=`<div class="a-rl">${avatar("MI")}<span><b>Mia's group order</b><br><span class="a-m">Pho Corner · closes 11:30</span></span></div>`;
+const CART=(alert="")=>`${alert}${nav("Group order","Pho Corner")}${list([...PEOPLE.slice(0,3).map(([a,n,d,p])=>row(n,p,{lead:avatar(a),sub:d})),row("Tom",badge("Adding…","warn"),{lead:avatar("TO")})],"€38.20 so far · closes 11:30")}${btns(hot("Check out now","secondary",{wide:true}))}`;
+const CHECKOUT=`${nav("Checkout","Group order")}${list([row("4 people · 5 dishes","€52.50"),row("Delivery","€2.99"),row("Tip","€3.00")],"Group order · Pho Corner")}${field("Deliver to","Office · 3rd floor")}${btns(hot("Pay €58.49","primary",{wide:true}))}`;
+const OWED=(nudge=hot)=>`${nav("Group order","Orders")}${card(`${heading("Delivered at 12:14")}${note("You paid €58.49. 3 people owe you for their food.")}`)}${list([row("Leo","Paid you",{lead:avatar("LE"),sub:"€12.50"}),row("Priya",badge("Owes €11.80","warn"),{lead:avatar("PR")}),row("Tom","Paid you",{lead:avatar("TO"),sub:"€14.30"})],"Who paid you back")}${btns(nudge("Nudge Priya","secondary",{wide:true}))}`;
 
 const FEATURE={
-title:"Plant sitter",
-kicker:`Epic <a href="https://tracker.example/browse/FERN-40">FERN-40</a> · status on 10 Dec 2026 · sample product and data`,
-headline:"A friend keeps your plants alive while you travel",
-tldr:{why:"Owners travel and their plants die. A friend helps, then forgets which plants need water, and when.",
-  what:"Noor invites a friend by text. Fernway reminds him on visit days and shows Noor a photo of every visit.",
-  scope:"Start in the iOS and Android apps · the sitter uses a web link, no app, no account · reminders by text",
-  out:"Paying a sitter · more than one sitter per trip · starting on the web"},
-diagram:{alt:"Noor leaves 6 plants for 10 days. Fernway texts the reminders. Sam waters on 4 visits and Noor sees every photo.",
-  nodes:[{av:"NO",label:"Noor leaves",value:"6 plants",note:"for 10 days"},{av:"F",k:"app",label:"through",value:"Fernway",note:"texts the reminders"},{av:"SA",k:"other",label:"Sam waters",value:"4 visits",note:"a photo each time"}],
-  branch:{from:1,av:"NO",label:"Noor sees",value:"photos",note:"of every visit"}},
-platforms:[{id:"web",name:"Web"},{id:"ios",name:"iOS"},{id:"android",name:"Android"},{id:"sms",name:"Text messages",external:true}],
-chapters:[{name:"Before the trip"},{name:"Sam says yes"},{name:"While Noor is away"},{name:"What if…"},{name:"After v1"}],
+title:"Group order",
+kicker:`Epic <a href="https://tracker.example/browse/LB-20">LB-20</a> · status on 11 Dec 2026 · sample product and data`,
+headline:"Order lunch for the whole team, and pay once",
+tldr:{why:"Office lunch is a mess: one person collects orders in the chat, types them in, pays, then chases everyone for money.",
+  what:"Mia starts a group order and shares a link. Coworkers add their own food, Mia pays once, and Lunchbell shows who owes what.",
+  scope:"Start in the iOS and Android apps · guests use a web link, no app, no account · one restaurant, one payment",
+  out:"Splitting the payment · paying back inside Lunchbell · more than one restaurant"},
+diagram:{alt:"Mia shares one link. Three coworkers add their lunch through Lunchbell. Pho Corner gets one order, and Mia pays once.",
+  nodes:[{av:"MI",label:"Mia shares",value:"1 link",note:"in the team chat"},{av:"L",k:"app",label:"through",value:"Lunchbell",note:"collects every order"},{av:"🍜",k:"other",ext:true,label:"Pho Corner gets",value:"1 order",note:"4 lunches, 1 payment"}],
+  branch:{from:1,av:"LE",label:"Coworkers add",value:"3 lunches",note:"from the link, no app"}},
+platforms:[{id:"web",name:"Web"},{id:"ios",name:"iOS"},{id:"android",name:"Android"},{id:"partner",name:"Restaurant tablet"},{id:"chat",name:"Team chat",external:true}],
+chapters:[{name:"Mia starts it"},{name:"The team adds lunch"},{name:"Checkout"},{name:"Settle up"},{name:"What if…"},{name:"After v1"}],
 steps:[
-{ch:0,title:"Noor starts a sitting",main:"ios",
- see:"A new <i>Going away?</i> card on Home offers a plant sitter.",
- behind:["The card shows when Noor has 3 or more plants.","It hides while a sitting runs."],
- v:{ios:{who:"Noor in the iOS app",chg:[["A Going away card on Home.","built",["FERN-44"]]],mock:()=>ios(HOME,{tab:"Home"})},
-   android:{who:"Noor in the Android app",chg:[["The same card on Home.","todo",["FERN-45"]]],mock:()=>android(HOME,{tab:"Home"})},
-   web:{who:"Noor on the web",chg:[["Home on the web stays as today. Sittings start in the apps.","same",[]]],
-     mock:()=>web("fernway.example/home",`${nav("Home")}${list(PLANTS.slice(0,4).map(([e,n,w])=>row(n,"Today",{lead:avatar(e),sub:w})),"Needs water soon")}${anno("Same as today","No sitter card on the web in v1.")}`,{nav:"Home"})}}},
-{ch:0,title:"Noor picks plants and dates",main:"ios",
- see:"She ticks the plants a sitter must water and sets the dates she is away.",
- behind:["Fernway counts the visits from each plant's watering rhythm.","Plants that last the whole trip stay unticked."],
- v:{ios:{who:"Noor in the iOS app",chg:[["Pick plants and dates in one sheet.","part",["FERN-44"]],["Each plant shows how often it needs water.","todo",["FERN-44"]]],mock:()=>ios(PICK("Cancel"))},
-   android:{who:"Noor in the Android app",chg:[["Pick plants and dates.","todo",["FERN-45"]]],mock:()=>android(PICK("Back"))}}},
-{ch:0,title:"Noor invites Sam",main:"ios",
- see:"She types Sam's phone number. Sam does not need the app.",
- behind:["Fernway makes a private link for this sitting only.","The link is the key: no account, no password."],
- v:{ios:{who:"Noor in the iOS app",chg:[["Invite by phone number.","todo",["FERN-44","FERN-42"]]],mock:()=>ios(`${INVITE()}${note("Sam gets a text with a link. No app needed.")}`)},
-   android:{who:"Noor in the Android app",chg:[["Invite by phone number.","todo",["FERN-45"]],["Android asks for contact access first.","gap",["FERN-45"]]],
-     mock:()=>android(`${INVITE(btn)}${dialog("Allow Fernway to read your contacts?","To fill in your sitter's number.",btn("Don't allow","ghost"),hot("Allow","ghost"))}`)}}},
-{ch:1,title:"Sam gets a text",main:"sms",
- see:"Sam gets a text from Fernway with Noor's name and a link.",
- behind:["Fernway sends it through its text message provider.","Sam can reply STOP. Fernway then tells Noor."],
- v:{sms:{who:"Sam's phone",chg:[["The invite text.","todo",["FERN-46"]]],
-   mock:()=>ext("Messages · Fernway",`${note("Today 18:02")}${bubble("Noor asked you to water her plants, 12 – 21 Dec. Say yes here: fernway.example/sit/k4f9")}${bubble("Reply STOP to opt out.")}`,{phone:true})}}},
-{ch:1,title:"Sam opens the sitter page",main:"web",
- see:"The link opens a page in his browser: Noor's plants, the dates, and a <i>Yes</i> button.",
- behind:["No sign-in. The link works until 2 days after the sitting.","<i>Yes</i> tells Noor at once."],
- v:{web:{who:"Sam in his browser",chg:[["A new sitter page.","todo",["FERN-43"]],["The page says when the link stops working.","gap",["FERN-43"]]],
-   mock:()=>web("fernway.example/sit/k4f9",`<div class="a-rl">${avatar("NO")}<span><b>Noor</b><br><span class="a-m">needs a plant sitter</span></span></div>${heading("Water 5 plants, 12 – 21 Dec?")}${list(PLANTS.filter((p,k)=>k!==2).map(([e,n,w])=>row(n,"",{lead:avatar(e),sub:w})))}${btns(hot("Yes, I'll do it","primary",{wide:true}),btn("Not this time","secondary",{wide:true}))}${note("This link stops working on 23 Dec.")}`,{phone:true})}}},
-{ch:1,title:"Noor sees that Sam said yes",main:"ios",
- see:"Noor gets a push. Home shows Sam as her sitter.",
- v:{ios:{who:"Noor in the iOS app",chg:[["Push when the sitter says yes.","todo",["FERN-44","FERN-46"]]],mock:()=>ios(`${push("","Sam said yes. Your plants are covered.")}${nav("Home")}${SITTING("Confirmed","ok")}`,{tab:"Home"})},
-   android:{who:"Noor in the Android app",chg:[["Push when the sitter says yes.","gap",["FERN-45"]]],mock:()=>android(`${push("","Sam said yes. Your plants are covered.")}${nav("Home")}${SITTING("Confirmed","ok")}`,{tab:"Home"})}}},
-{ch:2,title:"Sam gets a reminder",main:"sms",
- see:"On each visit day at 9:00, Sam gets a text: which plants, and the link.",
- behind:["Only on visit days. Fernway counts them from each plant's rhythm."],
- q:"Remind Sam at 9:00 in his time zone or in Noor's? Sam may live elsewhere.",
- v:{sms:{who:"Sam's phone",chg:[["A reminder text on visit days.","todo",["FERN-46"]],["The text uses the time zone of the plants.","gap",["FERN-46"]]],
-   mock:()=>ext("Messages · Fernway",`${note("Sat 09:00")}${bubble("Plant day! Water Monstera, Pothos and Basil today. Tick them off: fernway.example/sit/k4f9")}`,{phone:true})}}},
-{ch:2,title:"Sam waters and adds a photo",main:"web",
- see:"He ticks each plant and adds one photo. One tap sends it to Noor.",
- behind:["The photo is required. It is the proof Noor wants.","Unticked plants stay on the list for the next visit."],
- facts:[["Visits","4 in 10 days"],["Photos","1 per visit"],["Texts to Sam","6"]],
- v:{web:{who:"Sam in his browser",chg:[["Tick plants, add a photo, send.","todo",["FERN-43"]]],
-   mock:()=>web("fernway.example/sit/k4f9",`${heading("Today's visit")}${list(PLANTS.slice(0,3).map(([e,n])=>row(n,check(true),{lead:avatar(e)})))}${photo("🪴","Sat 14 Dec")}${btns(hot("Send to Noor","primary",{wide:true}))}`,{phone:true})}}},
-{ch:2,title:"Noor sees the photo",main:"ios",
- see:"Noor gets a push with the photo. The sitting lists every visit.",
- v:{ios:{who:"Noor in the iOS app",chg:[["A visit feed with photos.","todo",["FERN-44"]]],mock:()=>ios(`${push("Sam watered your plants","3 plants · 1 photo")}${nav("Plant sitter","Home")}${photo("🪴","Sat 14 Dec · Sam")}${VISITS}`)},
-   android:{who:"Noor in the Android app",chg:[["A visit feed with photos.","todo",["FERN-45"]]],mock:()=>android(`${push("Sam watered your plants","3 plants · 1 photo")}${nav("Plant sitter","Home")}${photo("🪴","Sat 14 Dec · Sam")}${VISITS}`)},
-   web:{who:"Noor on the web",chg:[["Each plant page shows the last visit and its photo.","gap",["FERN-42"]]],
-     mock:()=>web("fernway.example/plants/monstera",`${nav("Monstera","Plants")}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${photo("🪴","Sat 14 Dec · Sam")}${list([row("Last watered","Sat 14 Dec"),row("By","Sam, sitter"),row("Next","Tue 17 Dec")])}</div>`,{nav:"Plants"})}}},
-{ch:3,title:"What if Sam misses a visit?",main:"ios",
- see:"No photo by 20:00 on a visit day. Noor gets a nudge and can text Sam.",
- behind:["Fernway does not text Sam twice in v1.","Noor decides what to do."],
- q:"Should Fernway remind Sam once more before it tells Noor?",
- v:{ios:{who:"Noor in the iOS app",chg:[["A missed-visit push at 20:00.","todo",["FERN-46"]],["A Text Sam button.","gap",["FERN-44"]]],
-   mock:()=>ios(`${push("No visit yet","Sam hasn't sent a photo for Tue 17 Dec.")}${nav("Plant sitter","Home")}${SITTING("Missed","bad",`${note("Tue 17 Dec: no photo yet.")}${btns(hot("Text Sam"),btn("It's fine","secondary"))}`)}`)},
-   android:{who:"Noor in the Android app",chg:[["The missed-visit push and Text Sam.","gap",["FERN-45"]]],
-   mock:()=>android(`${push("No visit yet","Sam hasn't sent a photo for Tue 17 Dec.")}${nav("Plant sitter","Home")}${SITTING("Missed","bad",`${note("Tue 17 Dec: no photo yet.")}${btns(hot("Text Sam"),btn("It's fine","secondary"))}`)}`)}}},
-{ch:3,title:"What if Noor comes home early?",main:"ios",
- see:"She taps <i>End sitting</i>. Sam gets a thank-you text and the link stops working.",
- behind:["Visits already done stay in the feed."],
- v:{ios:{who:"Noor in the iOS app",chg:[["End sitting.","part",["FERN-44","FERN-42"]]],mock:()=>ios(`${nav("Plant sitter","Home")}${SITTING("Running","primary")}${VISITS}${btns(hot("End sitting","danger",{wide:true}))}`)},
-   sms:{who:"Sam's phone",chg:[["A thank-you text.","todo",["FERN-46"]]],mock:()=>ext("Messages · Fernway",`${note("Thu 19 Dec")}${bubble("Noor is home early. Thanks for the plants, Sam! 🌿")}`,{phone:true})}}},
-{ch:4,title:"Later: thank Sam with a badge",main:"ios",
- see:"After v1, sitters collect badges that Noor can see on their profile.",
- v:{ios:{who:"Noor in the iOS app",chg:[["Sitter badges.","later",["FERN-48"]]],mock:()=>ios(`${nav("Sam","Sitters")}${card(`<div class="a-rl">${avatar("🏅")}<span><b>Plant hero</b><br><span class="a-m">3 sittings · 11 visits</span></span></div>`)}${anno("After v1","Badges for sitters.")}`,{tab:"Profile"})}}}
+{ch:0,title:"Mia starts a group order",main:"ios",
+ see:"On the restaurant page, a new card offers a group order.",
+ behind:["The card shows on every restaurant that delivers to an office address.","Mia is the host: she pays, and she decides when the order closes."],
+ v:{ios:{who:"Mia in the iOS app",chg:[["A group order card on the restaurant page.","built",["LB-24"]]],mock:()=>ios(REST(BANNER),{tab:"Home"})},
+   android:{who:"Mia in the Android app",chg:[["The same card.","todo",["LB-25"]]],mock:()=>android(REST(BANNER),{tab:"Home"})},
+   web:{who:"Mia on the web",chg:[["The web restaurant page stays as today. Group orders start in the apps.","same",[]]],
+     mock:()=>web("lunchbell.example/r/pho-corner",`${REST("")}${anno("Same as today","No group orders on the web in v1.")}`,{nav:"Restaurants"})}}},
+{ch:0,title:"Mia sets a deadline and a cap",main:"ios",
+ see:"The order closes at 11:30. Each person can spend up to €15.",
+ behind:["The deadline gives the restaurant one order, on time.","The cap protects Mia: she never pays more than she agreed to."],
+ v:{ios:{who:"Mia in the iOS app",chg:[["The deadline picker.","built",["LB-24"]],["A cap per person.","todo",["LB-24"]]],mock:()=>ios(SETUP("Cancel"))},
+   android:{who:"Mia in the Android app",chg:[["Deadline and cap.","todo",["LB-25"]]],mock:()=>android(SETUP("Back"))}}},
+{ch:0,title:"Mia shares the link",main:"chat",
+ see:"She posts one link in the team chat. The preview shows the restaurant and the deadline.",
+ behind:["The preview comes from tags on the guest page, so it works in any chat app."],
+ v:{chat:{who:"The team chat",chg:[["A link preview: restaurant, host and deadline.","todo",["LB-23"]]],
+     mock:()=>ext("Team chat · #lunch",`${note("Today 10:42")}${bubble("Pho for lunch? Add yours by 11:30 🍜",true)}${card(`${photo("🍜")}<b>Mia's group order · Pho Corner</b><br><span class="a-m">Closes 11:30 · ${LINK}</span>`)}`,{phone:true})},
+   ios:{who:"Mia in the iOS app",chg:[["Share the link.","todo",["LB-24"]]],
+     mock:()=>ios(`${nav("Group order","Pho Corner")}${card(`${heading("Your group order is open")}${note("Closes at 11:30 · up to €15 a person")}${field("Link",LINK)}${btns(hot("Share link"))}`)}`)}}},
+{ch:1,title:"Leo opens the link",main:"web",
+ see:"The link opens a page in his browser. He types his name. No app, no account.",
+ behind:["The link is the key. Anyone with it can add food until 11:30.","Lunchbell keeps Leo's name for this order only."],
+ v:{web:{who:"Leo in his browser",chg:[["A guest page: no app, no account.","todo",["LB-23"]],["It shows the €15 cap before Leo picks.","gap",["LB-23"]]],
+   mock:()=>web(LINK,`${GUEST}${heading("Add your lunch")}${field("Your name","Leo")}${note("Mia pays. You owe her for your food, up to €15.")}${btns(hot("Choose food","primary",{wide:true}))}`,{phone:true})}}},
+{ch:1,title:"Leo adds his lunch",main:"web",
+ see:"He picks from the menu. The total shows what is left of his €15.",
+ v:{web:{who:"Leo in his browser",chg:[["Pick food from the menu.","todo",["LB-23"]],["The total shows what is left of the cap.","todo",["LB-23"]]],
+   mock:()=>web(LINK,`${nav("Pho Corner","Mia's order")}${list(MENU.map(([e,n,p],k)=>row(n,k===0?badge("Added","primary"):p,{lead:avatar(e)})))}${card(row("<b>Your lunch: €12.50</b>","€2.50 left"))}${btns(hot("Add to Mia's order","primary",{wide:true}))}`,{phone:true})}}},
+{ch:1,title:"Mia watches the cart fill up",main:"ios",
+ see:"Each lunch shows up under its person's name. Mia gets a push when someone adds food.",
+ facts:[["People","4"],["Dishes","5"],["Food","€52.50"]],
+ v:{ios:{who:"Mia in the iOS app",chg:[["The group cart, by person.","todo",["LB-24"]],["A push when someone adds food.","todo",["LB-24"]]],mock:()=>ios(CART(push("","Leo added Pho bo to your group order.")))},
+   android:{who:"Mia in the Android app",chg:[["The group cart, by person.","todo",["LB-25"]],["The cart updates live while it is open.","gap",["LB-25"]]],mock:()=>android(CART())}}},
+{ch:2,title:"Mia pays once",main:"ios",
+ see:"At 11:30 the order closes. Mia pays for everyone in one checkout.",
+ behind:["After 11:30 no one can add food.","Checkout and payment work as they do today."],
+ v:{ios:{who:"Mia in the iOS app",chg:[["The order closes at 11:30 and tells Mia.","todo",["LB-24","LB-22"]],["Checkout reads the group cart.","part",["LB-24"]],["Payment stays as today.","same",[]]],
+     mock:()=>ios(`${push("Your group order closed","4 people · 5 dishes · €52.50")}${CHECKOUT}`)},
+   android:{who:"Mia in the Android app",chg:[["Checkout reads the group cart.","todo",["LB-25"]]],mock:()=>android(CHECKOUT)}}},
+{ch:2,title:"Pho Corner gets one order",main:"partner",
+ see:"The kitchen tablet shows one order, grouped by person.",
+ behind:["The restaurant sees first names only."],
+ v:{partner:{who:"Pho Corner's kitchen tablet",chg:[["One order, grouped by person.","todo",["LB-26"]],["A name label for each bag.","gap",["LB-26"]],["Accept stays as today.","same",[]]],
+   mock:()=>web("partners.lunchbell.example/orders/4821",`${nav("Order #4821","Orders")}${note(badge("Group order · 4 people","primary"))}${list(PEOPLE.map(([a,n,d])=>row(d,n,{lead:avatar(a)})),"One bag per person")}${btns(hot("Accept order"),btn("Call Mia","secondary"))}`,{nav:"Orders",items:["Orders","Menu","Payouts"]})}}},
+{ch:3,title:"Who owes what",main:"ios",
+ see:"Each guest sees what they owe Mia. Mia sees who paid her back.",
+ behind:["Guests pay Mia back their own way, then tick <i>I paid</i>.","Lunchbell moves no money between people in v1."],
+ q:"Guests have no app. How does a nudge reach Priya: a text, an email, or nothing?",qWho:"Product",
+ v:{ios:{who:"Mia in the iOS app",chg:[["Who paid Mia back.","todo",["LB-24"]],["A Nudge button.","todo",["LB-24"]]],mock:()=>ios(OWED(),{tab:"Orders"})},
+   web:{who:"Leo in his browser",chg:[["What Leo owes, after checkout.","todo",["LB-23"]],["An I paid button.","todo",["LB-23"]]],
+     mock:()=>web(LINK,`${GUEST}${card(`${heading("Mia paid. You owe her €12.50.")}${note("For your Pho bo. Pay her back your usual way.")}`)}${btns(hot("I paid Mia back","primary",{wide:true}))}`,{phone:true})},
+   android:{who:"Mia in the Android app",chg:[["Who paid Mia back.","todo",["LB-25"]]],mock:()=>android(OWED(btn),{tab:"Orders"})}}},
+{ch:4,title:"What if Priya is late?",main:"web",
+ see:"She opens the link at 11:34. The order is closed, and the page says so.",
+ behind:["In v1 Mia cannot reopen an order."],
+ v:{web:{who:"Priya in her browser",chg:[["A closed page for late guests.","gap",["LB-23"]]],
+   mock:()=>web(LINK,`${GUEST}${card(`${heading("This order closed at 11:30")}${note("Mia already paid. Ask her to add you next time.")}`)}${btns(hot("Order just for me","secondary",{wide:true}))}`,{phone:true})}}},
+{ch:4,title:"What if Leo goes over €15?",main:"web",
+ see:"The cart stops him. He removes something, or he cannot add his lunch.",
+ v:{web:{who:"Leo in his browser",chg:[["The cap blocks the order until Leo is under it.","todo",["LB-23"]]],
+   mock:()=>web(LINK,`${nav("Pho Corner","Mia's order")}${list([row("Pho bo","€12.50",{lead:avatar("🍜")}),row("Spring rolls","€5.40",{lead:avatar("🥟")})],"Your lunch")}${card(row("<b>€17.90</b>",badge("€2.90 over the cap","bad")))}${btns(hot("Remove spring rolls","secondary",{wide:true}))}${note("Mia set a cap of €15 a person.")}`,{phone:true})}}},
+{ch:5,title:"Later: repeat last Friday's order",main:"ios",
+ see:"After v1, Mia can start last week's group order again in one tap.",
+ v:{ios:{who:"Mia in the iOS app",chg:[["Repeat a group order.","later",["LB-28"]]],
+   mock:()=>ios(`${nav("Orders")}${card(`<div class="a-rl">${avatar("🔁")}<span><b>Last Friday: Pho Corner</b><br><span class="a-m">4 people · €52.50</span></span></div>${btns(btn("Repeat for the team"))}`)}${anno("After v1","Repeat a group order in one tap.")}`,{tab:"Orders"})}}}
 ],
 decisions:[
-  ["Sitter account","None: the link is the key","Most sitters help once. An account would stop them."],
-  ["Channel","Text message","Everyone has it. Email gets read too late."],
-  ["Photo","One per visit, required","It is the proof the owner wants."],
-  ["Missed visit","Tell the owner at 20:00","Late enough to give the sitter the day."],
-  ["Link life","Ends 2 days after the sitting","Room for a late photo."],
-  ["Where it starts","The apps only in v1","The web shows visits later."]],
-later:["Pay a sitter","More than one sitter per trip"],
+  ["Guest account","None: the link is enough","Coworkers just want lunch. A sign-up loses them."],
+  ["Who pays","The host, for everyone","One payment, one delivery, one tip."],
+  ["Paying back","Outside Lunchbell in v1","Moving money between people is a big build."],
+  ["Cap","A hard limit per person","The host never pays more than she agreed to."],
+  ["Deadline","The host sets it; the cart locks","The restaurant needs one order, on time."],
+  ["Where it starts","The apps only in v1","Most group orders start on a phone."]],
+later:["Split the payment at checkout","More than one restaurant per order"],
 ticketBase:"https://tracker.example/browse/{id}",
 tickets:[
-  {phase:"Plan",items:[{id:"FERN-41",title:"Spec: sitter flow and limits",status:"done",label:"Done"}]},
-  {phase:"v1",items:[{id:"FERN-42",title:"Backend: sittings, invites, visits",status:"done",label:"Done"},
-    {id:"FERN-43",title:"Web: sitter page",status:"todo",label:"Next"},
-    {id:"FERN-44",title:"iOS: start a sitting, see visits",status:"progress",label:"In progress"},
-    {id:"FERN-45",title:"Android: start a sitting, see visits",status:"todo",label:"After FERN-44"},
-    {id:"FERN-46",title:"Text messages: invite, reminders, thanks",status:"todo",label:"Next"},
-    {id:"FERN-47",title:"Launch: events, end-to-end tests, flag",status:"todo",label:"Last"}]},
-  {phase:"After v1",items:[{id:"FERN-48",title:"Sitter badges",status:"later",label:"Later"}]}],
+  {phase:"Plan",items:[{id:"LB-21",title:"Spec: group order flow and limits",status:"done",label:"Done"}]},
+  {phase:"v1",items:[{id:"LB-22",title:"Backend: group carts, guests, one checkout",status:"done",label:"Done"},
+    {id:"LB-23",title:"Web: guest page (join, add food, what you owe)",short:"Web: guest page",status:"todo",label:"Next"},
+    {id:"LB-24",title:"iOS: start, watch the cart, check out",status:"progress",label:"In progress"},
+    {id:"LB-25",title:"Android: start, watch the cart, check out",status:"todo",label:"After LB-24"},
+    {id:"LB-26",title:"Restaurant tablet: show group orders",status:"todo",label:"Next"},
+    {id:"LB-27",title:"Launch: events, end-to-end tests, flag",status:"todo",label:"Last"}]},
+  {phase:"After v1",items:[{id:"LB-28",title:"Repeat a group order",status:"later",label:"Later"}]}],
 questions:[
-  ["Text message cost","About 6 texts per sitting. Fine for v1, or cap it on the free plan?","Product"],
-  ["How long to keep photos","Keep them in the plant history, or delete them 30 days after the sitting?","Privacy"]],
-sources:`Spec <code>docs/specs/plant-sitter.md</code> · today's screens: <code>app/home/page.tsx</code>, <code>app/plants/[slug]/page.tsx</code>, <code>ios/Fernway/Home/HomeView.swift</code>, <code>ios/Fernway/Sitter/PickPlantsView.swift</code>, <code>android/…/home/HomeScreen.kt</code> · Fernway, its people and its tickets are made up.`
+  ["Delivery and tip","Split them between the guests, or does the host pay them?","Product"],
+  ["Allergies","Show each guest's allergy note to the restaurant?","Restaurants"]],
+sources:`Spec <code>docs/specs/group-order.md</code> · today's screens: <code>app/r/[slug]/page.tsx</code>, <code>ios/Lunchbell/Restaurant/RestaurantView.swift</code>, <code>ios/Lunchbell/GroupOrder/GroupOrderSetupView.swift</code>, <code>ios/Lunchbell/Checkout/CheckoutView.swift</code>, <code>android/…/restaurant/RestaurantScreen.kt</code>, <code>partners/app/orders/[id]/page.tsx</code> · Lunchbell, its people, its restaurant and its tickets are made up.`
 };
 </script>
 

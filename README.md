@@ -37,10 +37,10 @@ Or copy `skills/vrd` into your agent's skills folder, for example `.claude/skill
 ## Use
 
 ```
-/vrd plant sitter
+/vrd group order
 ```
 
-Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just ask: "Draw a VRD for the plant sitter feature."
+Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just ask: "Draw a VRD for the group order feature."
 
 1. The first time, the agent reads your design system and saves it as `docs/vrd/theme.js`.
 2. It reads the brief and the code of every screen the feature touches, on every platform. It reads the tickets too, if there are any.
@@ -48,35 +48,39 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 
 **Vision first, tickets later.** A VRD needs no tickets. Draw it early, so the team agrees on the idea: the TL;DR, the flow and the screens carry it. When the team plans the build, ask the agent to add the tickets. It reads them from your tracker (if it can reach it), a spec or text you paste, and writes them into the page as a snapshot. Then each change links to its ticket, and the board counts the gaps.
 
-## Example: Plant sitter in Fernway
+## Example: Group order in Lunchbell
 
-[examples/fernway](examples/fernway) is a small made-up plant care app with a web app, an iOS app and an Android app. The feature: a friend waters your plants while you travel.
+[examples/lunchbell](examples/lunchbell) is a small made-up food delivery app: a web site, an iOS app, an Android app, and a tablet app for restaurants. The feature: one person orders lunch for the whole team, and pays once.
 
 **What goes in:**
 
 | From the app | Becomes |
 | --- | --- |
 | `globals.css`, the button and card, the iOS and Android colors | The look of every screen in the VRD |
-| Today's screens: `page.tsx`, `HomeView.swift`, `HomeScreen.kt` | "Built", "Partly built" and "Stays as today" on each screen |
+| Today's screens: `RestaurantView.swift`, `GroupOrderSetupView.swift`, `CheckoutView.swift`, `RestaurantScreen.kt`, the web and tablet pages | "Built", "Partly built" and "Stays as today" on each screen |
 | The spec: problem, scope, decisions, tickets, questions | The TL;DR, the ticket board, the decision tiles, the questions |
 
-**What comes out:** [plant-sitter.html](examples/fernway/docs/vrd/plant-sitter.html). Download it and open it in a browser.
+**What comes out:** [group-order.html](examples/lunchbell/docs/vrd/group-order.html). Download it and open it in a browser.
 
 **How to read it**, top to bottom:
 
-1. **TL;DR.** The feature in 4 lines. The status line says: 1 of 25 changes built, 7 missing from tickets, 4 open questions.
-2. **Watch the flow.** 12 steps, from "Noor starts a sitting" to "Noor sees the photo".
-3. **Tabs.** Whole flow, Web, iOS, Android. The bar under each tab shows how much is built.
+1. **TL;DR.** The feature in 4 lines. The status line says: 2 of 28 changes built, 4 missing from tickets, 3 open questions.
+2. **Watch the flow.** 12 steps, from "Mia starts a group order" to "Who owes what", then two "What if" steps.
+3. **Tabs.** Whole flow, Web, iOS, Android, Restaurant tablet. The bar under each tab shows how much is built. The team chat is another company's app, so it gets no tab.
 4. **Click a screen.** It opens large, with what changes, the status and the ticket.
 
-![A screen opened large: Android asks for contact access, a change that no ticket lists yet](docs/screen.png)
+![A screen opened large: the restaurant tablet shows one order grouped by person, and a change that no ticket lists yet](docs/screen.png)
 
-The red line in this screen is a gap: Android must ask for contact access, and the FERN-45 ticket does not say so. The board counts it: "FERN-45 · 3 missing".
+The red line in this screen is a gap: each bag needs a name label, and the LB-26 ticket does not say so. The board counts it: "LB-26 · 1 missing".
 
 5. **Tickets.** Done, Next, Later, each with its "N missing" count.
 6. **Decisions and open questions.** Small tiles and folds, not essays.
 
-[examples/fernway/README.md](examples/fernway/README.md) shows which line of code made which status.
+**The same VRD before tickets:** [group-order-before-tickets.html](examples/lunchbell/stages/group-order-before-tickets.html). This is the page on day one, when the team only had to agree on the idea. The board lists the changes from the screens, by platform, instead of tickets. In a real project it is one file that you update. The example keeps both, so you can compare.
+
+![The board before tickets: Done, Next and Later, with the changes from the screens grouped by platform](docs/work.png)
+
+[examples/lunchbell/README.md](examples/lunchbell/README.md) shows which line of code made which status.
 
 ## Your design system
 
@@ -87,7 +91,7 @@ A VRD does not load your real components. It is one HTML file with no build step
 3. It reads your real button, card, list row, input and tab bar, and copies their shape (height, padding, border, shadow) into CSS in the same file.
 4. The kit's parts (`btn`, `card`, `row`, `list` and more) draw with these values. A button in the VRD gets your color, your font and your corners.
 
-**What you get.** Screens that look like your app. They are close drawings, not exact copies. Only the screens wear your look: the page around them stays plain. Every VRD in the project uses the same `theme.js`, so all pages match. Fernway's [theme.js](examples/fernway/docs/vrd/theme.js) gives its screens the Nunito font, round buttons and its green.
+**What you get.** Screens that look like your app. They are close drawings, not exact copies. Only the screens wear your look: the page around them stays plain. Every VRD in the project uses the same `theme.js`, so all pages match. Lunchbell's [theme.js](examples/lunchbell/docs/vrd/theme.js) gives its screens the Manrope font, its orange, and round buttons on Android only.
 
 **What it does not do.**
 
@@ -100,7 +104,7 @@ A VRD does not load your real components. It is one HTML file with no build step
 Every VRD in every project is the same template. Only two blocks change: THEME (your app's look, once per project) and FEATURE (the feature's data). [scripts/vrd.mjs](skills/vrd/scripts/vrd.mjs) keeps it that way:
 
 ```bash
-node skills/vrd/scripts/vrd.mjs new docs/vrd/plant-sitter.html --theme docs/vrd/theme.js
+node skills/vrd/scripts/vrd.mjs new docs/vrd/group-order.html --theme docs/vrd/theme.js
 node skills/vrd/scripts/vrd.mjs sync docs/vrd/*.html --theme docs/vrd/theme.js
 node skills/vrd/scripts/vrd.mjs check docs/vrd/*.html --theme docs/vrd/theme.js
 ```
@@ -114,7 +118,7 @@ node skills/vrd/scripts/vrd.mjs check docs/vrd/*.html --theme docs/vrd/theme.js
 | `skills/vrd/SKILL.md` | The steps and rules the agent follows |
 | `skills/vrd/templates/VRD.html` | The page: THEME, KIT, FEATURE and RENDER blocks, with a worked example |
 | `skills/vrd/scripts/vrd.mjs` | Makes, updates and checks VRD pages |
-| `examples/fernway/` | The demo app, its spec, its `theme.js` and its VRD |
+| `examples/lunchbell/` | The demo app, its spec, its `theme.js`, its VRD, and the same VRD before tickets |
 | `.claude-plugin/marketplace.json` | Lists each skill of this repo as its own Claude Code plugin |
 
 ## License
