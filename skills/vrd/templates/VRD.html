@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="VRD 0.2.0">
+<meta name="generator" content="VRD 0.2.1">
 <title>Plant sitter</title>
 <meta name="description" content="VRD (Visual Requirements Doc) for Plant sitter: every screen in story order and per platform, each tied to its changes and tickets.">
 <style>
@@ -133,6 +133,8 @@ a.tk:hover{border-color:var(--mute)}
 .tid{font-weight:700;font-size:13px;padding-top:1px}
 .tt{font-size:14px;line-height:1.35}
 .tk .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mute);margin-top:2px}
+.wkg{display:block}.wkh{display:flex;justify-content:space-between;font-size:13px}.wkh span{color:var(--mute);font-weight:400}.wkg ul{list-style:none;margin:4px 0 0;padding:0}
+.wk{display:flex;gap:8px;align-items:baseline;width:100%;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;line-height:1.35;color:inherit;text-align:left;cursor:pointer}.wk:hover span{text-decoration:underline}.wk .dot{flex:none;width:10px;height:10px}
 .lt{padding:8px 12px;border:1px dashed var(--line);border-radius:12px;margin-top:8px;font-size:14px;color:var(--mute)}
 .state{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .s-done{background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--okt)}
@@ -692,7 +694,17 @@ const COLS=[["Done",t=>t.status==="done"],["Next",t=>t.status==="todo"||t.status
 $("#kan").innerHTML=COLS.map(([n,f],c)=>{const ts=Object.values(TKS).filter(f),extra=c===2?(F.later||[]):[];return `<div class="col"><h3>${n}<span>${ts.length+extra.length}</span></h3>${ts.map(tkCard).join("")}${extra.map(x=>`<div class="lt">${x}</div>`).join("")}</div>`}).join("");
 $("#dec").innerHTML=(F.decisions||[]).map(([a,b,why])=>`<div class="tile"${why?` title="${esc(plain(why))}"`:""}><span>${a}</span><b>${b}</b></div>`).join("");
 $("#qs").innerHTML=qs.map(q=>`<details class="qd"><summary><span class="qt">${q.head}</span><span class="qw">${q.who||""}</span></summary><div class="qb">${q.body}${q.i!=null?`<button type="button" data-i="${q.i}">See screen ${q.i+1}</button>`:""}</div></details>`).join("");
-$("#tickets").hidden=!tkAll.length&&!(F.later||[]).length;$("#decisions").hidden=!(F.decisions||[]).length;$("#questions").hidden=!qs.length;
+$("#tickets").hidden=!tkAll.length&&!allChg.length&&!(F.later||[]).length;
+// no tickets yet: the board lists the screens' changes instead, so a vision VRD still shows what is there and what needs work
+if(!tkAll.length){
+  const WK=[["Done",["built","same"]],["Next",["part","todo","gap"]],["Later",["later"]]];
+  const wk=c=>`<li><button type="button" class="wk" data-i="${c.i}" data-p="${esc(c.p)}" aria-label="${esc(plain(c.text))} ${stOf(c.st)[0]}"><i class="dot d-${c.st}"></i><span>${c.text}</span></button></li>`;
+  const grp=cs=>PL.map(P=>{const g=cs.filter(c=>c.p===P.id);return g.length?`<div class="tk wkg"><b class="wkh">${esc(P.name)}<span>${g.length}</span></b><ul>${g.map(wk).join("")}</ul></div>`:""}).join("");
+  $("#tickets h2").textContent="Work";$("#tickets .sechead p").textContent="From the screens: what is built or already there, and what needs work. Click a line to open its screen.";
+  $("#kan").innerHTML=WK.map(([n,ks],c)=>{const cs=allChg.filter(x=>ks.includes(x.st)),extra=c===2?(F.later||[]):[];return `<div class="col"><h3>${n}<span>${cs.length+extra.length}</span></h3>${grp(cs)}${extra.map(x=>`<div class="lt">${x}</div>`).join("")}</div>`}).join("");
+  $("#kan").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const p=b.dataset.p;setTab(TABS.some(t=>t[0]===p)?p:"all");show(+b.dataset.i)});
+}
+$("#decisions").hidden=!(F.decisions||[]).length;$("#questions").hidden=!qs.length;
 $("#qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;if(!has(S[i],tab))setTab("all");show(i)});
 $("#foot").innerHTML=`Screens are mockups for direction, not final designs. They wear the app's look: ${esc(String(LOOK.source).replace(/\.$/,""))}. A dashed frame is another company's page. A dashed violet box marks a change. Sources: ${F.sources||"—"} · Drawn as a VRD, a Visual Requirements Doc.`;
 

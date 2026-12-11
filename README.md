@@ -12,8 +12,8 @@ A VRD is one HTML page per feature. The team reviews pictures, not paragraphs.
 - **Watch the flow.** A player shows one screen at a time, with a short note beside it, and steps on by itself.
 - **The storyboard.** Real screen mockups for every platform, in story order, with a tab per platform.
 - **Your app's look.** The screens copy your design system: colors, font, radius, buttons, nav bars.
-- **Every screen tied to its tickets.** Click a screen to see what changes, its status and its ticket.
-- **Gaps counted.** A change the screens need that no ticket lists turns red. The ticket board counts them: "3 missing".
+- **A board of the work.** Done, Next, Later. Before there are tickets, it lists the changes from the screens: what is built or already there, and what needs work.
+- **Gaps counted, once there are tickets.** Each change links to its ticket. A change that no ticket lists turns red, and the board counts them: "3 missing".
 
 It is an [Agent Skill](https://agentskills.io). Your coding agent reads your code and your design system, then draws the page. One file, no build step, no framework: open it in a current browser (Chrome 123, Safari 17.5, Firefox 126 or newer).
 
@@ -43,8 +43,10 @@ Or copy `skills/vrd` into your agent's skills folder, for example `.claude/skill
 Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just ask: "Draw a VRD for the plant sitter feature."
 
 1. The first time, the agent reads your design system and saves it as `docs/vrd/theme.js`.
-2. It reads the brief, the tickets and the code of every screen the feature touches, on every platform.
+2. It reads the brief and the code of every screen the feature touches, on every platform. It reads the tickets too, if there are any.
 3. It writes `docs/vrd/<feature>.html`. Ask again later to update the same page: one VRD per feature.
+
+**Vision first, tickets later.** A VRD needs no tickets. Draw it early, so the team agrees on the idea: the TL;DR, the flow and the screens carry it. When the team plans the build, ask the agent to add the tickets. It reads them from your tracker (if it can reach it), a spec or text you paste, and writes them into the page as a snapshot. Then each change links to its ticket, and the board counts the gaps.
 
 ## Example: Plant sitter in Fernway
 

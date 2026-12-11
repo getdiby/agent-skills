@@ -1,9 +1,9 @@
 ---
 name: vrd
-description: Draw a VRD (Visual Requirements Doc), a one-page, pictures-first replacement for a PRD. It shows real screen mockups for every platform in story order, in the app's own look, and ties each screen to its changes and tickets, counting the changes no ticket covers. Use when asked for a VRD, a storyboard, a visual spec or a visual PRD; to plan, review or explain a feature with pictures; or to update an existing VRD.
+description: Draw a VRD (Visual Requirements Doc), a one-page, pictures-first replacement for a PRD. It shows real screen mockups for every platform in story order, in the app's own look. Tickets are optional: once they exist, it ties each change to its ticket and counts the changes no ticket covers. Use when asked for a VRD, a storyboard, a visual spec or a visual PRD; to plan, review or explain a feature with pictures; or to update an existing VRD.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # VRD: Visual Requirements Doc
@@ -13,7 +13,7 @@ Show, Don't Spec. A VRD is one self-contained HTML page per feature:
 - a hero: a headline, a **TL;DR** and a small flow diagram. The TL;DR has 4 short lines (why, what, in scope, not now) and a status line that the page counts by itself;
 - **Watch the flow**: a player that shows one screen at a time, with a short note beside it, and steps on by itself;
 - **the storyboard**: real screens in story order, with a tab per platform. A click opens a screen large, with its changes, tickets and notes;
-- a Done / Next / Later ticket board that shows "N missing" per ticket;
+- a Done / Next / Later board. With no tickets, it lists the screens' changes; with tickets, it shows the tickets and "N missing" per ticket;
 - decision tiles and open questions that fold.
 
 The template is [templates/VRD.html](templates/VRD.html). Its four script blocks:
@@ -39,7 +39,8 @@ The worked example in FEATURE (Fernway, "Plant sitter") is made up. Replace it. 
 
 - **Pictures first.** Any text over one short line goes into the pop-up (`see`, `behind`, `facts`) or a fold. Captions, TL;DR lines, tiles and change lines stay short.
 - **Read the code for every screen the feature touches, on every platform**: web, iOS, Android, and any other client. Not only the one you know best. Draw each screen as it will look after the change, on today's real layout. The change lines say what is new; `anno()` marks it on the screen where that helps.
-- **A needed change that no ticket lists gets status `gap`.** Give it the ticket it belongs to. The board counts them per ticket as "N missing". No tracker at all: use `todo` with no ticket ids, and leave `ticketBase` and `tickets` empty.
+- **Vision first, tickets later.** A VRD needs no tickets. Draw it early, so the team agrees on the idea. Add tickets when the team plans the build. Until then, use `todo` with no ticket ids, and leave `ticketBase` and `tickets` empty: the board lists the screens' changes instead.
+- **With tickets, a needed change that no ticket lists gets status `gap`.** Give it the ticket it belongs to. The board counts them per ticket as "N missing".
 - **One VRD per feature.** Update it. Never make a second document for the same feature.
 - **Same page in every project.** Change only THEME, FEATURE and the `<title>` and description in `<head>`. Never edit the CSS, KIT or RENDER of a page: change the template in the skill, then run `sync`.
 - **Text fields are HTML.** `<i>` and `<code>` work. Wrap text copied from code or a tracker in `esc()`, so `<PlantRow>` shows and does not vanish: `` `Reuse ${esc("<PlantRow>")} on Home` ``. Ticket ids, titles and labels are escaped for you.
@@ -81,7 +82,7 @@ The [Fernway example](https://github.com/getdiby/agent-skills/tree/main/examples
 ## Step 2: read the feature
 
 - The brief, spec, decisions and open questions, where they exist.
-- The tickets: ids, titles, status. Find the tracker's link pattern.
+- The tickets, if there are any: ids, titles, status, and the tracker's link pattern. Read them from the tracker (a connector, or `gh` for GitHub issues), a spec, or text the user pasted. They are a snapshot: update the VRD when they change.
 - The code of every screen the feature touches, per platform. Note what exists today, what changes, and which changes no ticket lists.
 
 ## Step 3: fill FEATURE
@@ -100,8 +101,8 @@ Make the page with `new` (see the table above). Replace the whole FEATURE block,
 | `steps` | see below, in chapter order |
 | `decisions` | `[[topic, decision, why]]`; the why shows on hover |
 | `later` | ideas with no ticket yet |
-| `ticketBase` | the link pattern: `{id}` is the ticket id, `{n}` its last number. Linear `https://linear.app/<team>/issue/{id}` · Jira `https://<site>.atlassian.net/browse/{id}` · GitHub `https://github.com/<owner>/<repo>/issues/{n}` with ids like `#42` |
-| `tickets` | `[{phase, items:[{id,title,short,status,label}]}]`. `phase` only groups them in the data; the board sorts by status. `status`: `done`, `progress`, `todo` or `later`. `label` shows on the card (like "In progress" or "After FERN-44"), unless it is Done, Next or Later. `short` replaces a long title. |
+| `ticketBase` | empty until there are tickets. The link pattern: `{id}` is the ticket id, `{n}` its last number. Linear `https://linear.app/<team>/issue/{id}` · Jira `https://<site>.atlassian.net/browse/{id}` · GitHub `https://github.com/<owner>/<repo>/issues/{n}` with ids like `#42` |
+| `tickets` | empty until there are tickets. `[{phase, items:[{id,title,short,status,label}]}]`. `phase` only groups them in the data; the board sorts by status. `status`: `done`, `progress`, `todo` or `later`. `label` shows on the card (like "In progress" or "After FERN-44"), unless it is Done, Next or Later. `short` replaces a long title. |
 | `questions` | `[[question, where it stands, who]]` |
 | `sources` | the footer line |
 
@@ -122,6 +123,6 @@ One `hot` per screen. Each step in the Whole flow should continue from the last 
 
 1. Run `check` (see the table above). It must print OK for every page. It runs the same data check as the page, and every mock, so it needs no browser.
 2. If you can open a browser: the page must show no red "data problems" bar and no console errors. Press Watch the flow and let it play two steps. Click each tab, a screen, Next, and a link like `#ios/3` (it opens screen 3 on the iOS tab).
-3. Check that the "N missing" counts match the `gap` lines, and that the TL;DR status line reads right.
+3. Check that the TL;DR status line reads right. With tickets, check that the "N missing" counts match the `gap` lines.
 
 Then share the page where the team reviews: the PR, the ticket, or a hosted page. It works in Chrome 123, Safari 17.5 and Firefox 126 or newer.
