@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="VRD 0.6.0">
+<meta name="generator" content="VRD 0.7.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M9 9l7 15 7-15' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Group order</title>
 <meta name="description" content="VRD (Visual Requirements Doc) for Group order: every screen in story order and per platform, each tied to its changes.">
@@ -131,7 +131,6 @@ details.how li{margin:4px 0}
 .qw{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
 .qb{padding:0 4px 14px 40px;font-size:15px;color:var(--mute)}
 .qb button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--soft);border:0;border-radius:999px;padding:4px 12px;cursor:pointer;margin-left:4px}
-.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding:20px max(5vw,16px) 32px}
 /* reviewer's ink on top of the screens */
 .hot{cursor:pointer;outline:3px solid var(--vrd);outline-offset:3px;animation:ring 1.6s ease-out infinite;transition:transform .15s}
 .hot.press{transform:scale(.94)}
@@ -329,7 +328,6 @@ dialog#workDlg::backdrop{background:rgba(10,10,12,.6)}
   <div class="wkbody"><div class="kan" id="kan"></div></div>
 </dialog>
 
-<footer class="foot"><div class="wrap" id="foot"></div></footer>
 
 <dialog id="viewer" aria-labelledby="vTitle">
   <div class="vbar"><span id="vWho"></span><span id="vCount"></span><span class="prog" id="vProg" aria-hidden="true"></span><span class="tag" id="vTag"></span><button type="button" class="vx" id="vClose" aria-label="Close">✕</button></div>
@@ -425,7 +423,8 @@ const problems=F=>{
   const p=[],S=F.steps||[],CH=F.chapters||[],PLAT=Object.fromEntries((F.platforms||[]).map(x=>[x.id,x])),RL={},own=(o,k)=>Object.hasOwn(o,k);
   const taken=id=>/^(all|changes|\d+)$/.test(String(id));
   if(!themeOk)p.push("THEME did not load, so the screens use the neutral look. Check the THEME block.");
-  ["title","headline","chapters","platforms","steps"].forEach(k=>{if(!F[k]||F[k].length===0)p.push(`${k} is missing.`)});
+  ["title","product","version","author","date","headline","chapters","platforms","steps"].forEach(k=>{if(!F[k]||F[k].length===0)p.push(`${k} is missing.`)});
+  if(F.kicker)p.push("kicker is gone: the line above the headline is product, version, author and date. Set those and delete kicker.");
   if(!F.tldr||!F.tldr.what)p.push("tldr.what is missing: one line on what we build.");
   Object.keys(PLAT).forEach(id=>{if(taken(id))p.push(`Platform id "${id}" is a word the page uses: pick another.`)});
   (F.roles||[]).forEach(r=>{if(!r||!r.id||!r.name){p.push("Each role needs an id and a name.");return}
@@ -474,7 +473,7 @@ const OWED=(nudge=hot)=>`${nav("Group order","Orders")}${card(`${heading("Delive
 
 const FEATURE={
 title:"Group order",
-kicker:`Draft · 11 Dec 2026 · sample product and data`,
+product:"Lunchbell",version:"3",author:"Nora Lind",date:"11 Dec 2026",
 headline:"Order lunch for the whole team, and pay once",
 tldr:{why:"Office lunch is a mess: one person collects orders in the chat, types them in, pays, then chases everyone for money.",
   what:"Mia starts a group order and shares a link. Coworkers add their own food, Mia pays once, and Lunchbell shows who owes what.",
@@ -568,7 +567,6 @@ later:["Split the payment at checkout","More than one restaurant per order"],
 questions:[
   ["Delivery and tip","Split them between the guests, or does the host pay them?","Product"],
   ["Allergies","Show each guest's allergy note to the restaurant?","Restaurants"]],
-sources:`Spec <code>docs/specs/group-order.md</code> · today's screens: <code>app/r/[slug]/page.tsx</code>, <code>ios/Lunchbell/Restaurant/RestaurantView.swift</code>, <code>ios/Lunchbell/GroupOrder/GroupOrderSetupView.swift</code>, <code>ios/Lunchbell/Checkout/CheckoutView.swift</code>, <code>ios/Lunchbell/Cart/CartStore.swift</code>, <code>ios/Lunchbell/Orders/OrdersView.swift</code>, <code>android/…/restaurant/RestaurantScreen.kt</code>, <code>partners/app/orders/[id]/page.tsx</code> · Lunchbell, its people and its restaurant are made up.`
 };
 </script>
 
@@ -618,11 +616,13 @@ let dia=`<div class="dia" role="img" aria-label="${esc(D.alt)}" style="grid-temp
 D.nodes.forEach((d,k)=>{dia+=node(d,`grid-row:1;grid-column:${k*2+1};order:${k*10}`);if(k<D.nodes.length-1)dia+=`<span class="darr" style="grid-row:1;grid-column:${k*2+2};order:${k*10+8}"></span>`});
 if(D.branch){const c=D.branch.from*2+1,o=D.branch.from*10;dia+=`<span class="ddown" style="grid-row:2;grid-column:${c};order:${o+3}"></span>`+node(D.branch,`grid-row:3;grid-column:${c};order:${o+4}`,"br")}
 dia+="</div>";
+// above the headline: product · version · author · date
+const meta=[F.product,/^\d/.test(F.version||"")?"v"+F.version:F.version,F.author,F.date].filter(Boolean).map(x=>esc(String(x))).join(" · ");
 // TL;DR: the author's four lines
 const T=F.tldr||{};
 const showWork=!!(allChg.length||(F.later||[]).length);
 const tl=[["Why",T.why],["What",T.what],["In scope",T.scope],["Not now",T.out]].filter(r=>r[1]);
-$("#hero").innerHTML=`<div><p class="kick">${F.kicker||""}</p><h1>${F.headline}</h1>${tl.length?`<section class="tldr" aria-labelledby="tlh"><h2 id="tlh">TL;DR</h2><dl>${tl.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>`:""}${multi?`<div class="playbox"><p class="playh">Play the flow as</p><div class="play">${["",...ROLES.map(r=>r.id)].filter(r=>jLen(r)).map(pbtn).join("")}</div></div>`:""}<div class="acts">${multi?"":`<button type="button" class="cb dark" id="watch" data-play="">${PLAYI}Watch the flow</button>`}${showWork?`<button type="button" class="cb" id="openWork">All changes</button>`:""}</div></div>${D.nodes.length?dia:""}`;
+$("#hero").innerHTML=`<div><p class="kick">${meta}</p><h1>${F.headline}</h1>${tl.length?`<section class="tldr" aria-labelledby="tlh"><h2 id="tlh">TL;DR</h2><dl>${tl.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>`:""}${multi?`<div class="playbox"><p class="playh">Play the flow as</p><div class="play">${["",...ROLES.map(r=>r.id)].filter(r=>jLen(r)).map(pbtn).join("")}</div></div>`:""}<div class="acts">${multi?"":`<button type="button" class="cb dark" id="watch" data-play="">${PLAYI}Watch the flow</button>`}${showWork?`<button type="button" class="cb" id="openWork">All changes</button>`:""}</div></div>${D.nodes.length?dia:""}`;
 
 // storyboard
 const tabsEl=$("#tabs"),board=$("#board");
@@ -763,7 +763,6 @@ $("#qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]")
 $("#ovs").innerHTML=OV.map(o=>`<div class="ov"><p class="ovh"><span>Overlaps with</span><b>${o.feature}</b></p><p>${o.what}</p>${o.ask?`<p class="ovp ask"><b>Open</b>${o.ask}${o.who?` <span class="qw">${esc(o.who)}</span>`:""}</p>`:`<p class="ovp"><b>Plan</b>${o.plan||""}</p>`}<p class="ovl">${(o.steps||[]).filter(n=>S[n-1]).map(n=>`<button type="button" data-i="${n-1}">See screen ${n}</button>`).join("")}</p></div>`).join("");
 $("#overlaps").hidden=!OV.length;
 $("#ovs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)reveal(+b.dataset.i)});
-$("#foot").innerHTML=`Screens are mockups for direction, not final designs. They wear the app's look: ${esc(String(LOOK.source).replace(/\.$/,""))}. A dashed frame is another company's page. A dashed violet box marks a change. Sources: ${F.sources||"—"} · Drawn as a VRD, a Visual Requirements Doc.`;
 
 setPlay(false);
 const parts=location.hash.slice(1).split("/"),h=parts[0],r0=parts.find(isRole),n=parts.find(x=>/^\d+$/.test(x));
