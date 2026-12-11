@@ -3,7 +3,7 @@ name: vrd
 description: "Draw a VRD (Visual Requirements Doc), a one-page, pictures-first replacement for a PRD. It shows real screen mockups for every platform in story order, in the app's own look. Anyone can play the flow as each person, like a game, and see the features the app already has that the new one overlaps with. It sketches the idea, so it has no tickets and no build status: once the team agrees, its list of changes splits easily into tickets. Use when asked for a VRD, a storyboard, a visual spec or a visual PRD; to plan, review or explain a feature with pictures; or to update an existing VRD."
 license: MIT
 metadata:
-  version: "0.7.1"
+  version: "0.8.0"
 ---
 
 # VRD: Visual Requirements Doc
@@ -49,16 +49,22 @@ The worked example in FEATURE (Lunchbell, "Group order") is made up. Replace it.
 - Only the screens wear the app's look. The page around them stays neutral.
 - Mock data is made up. No real customer names or emails.
 
-## Step 1: the app's look (once per project)
+## Step 1: the app's look (once per project, again when it changes)
 
-If the project already has `docs/vrd/theme.js`, use it and go to step 2. Otherwise read the design system and write that file.
+If the project already has `docs/vrd/theme.js`, run `new` or `check` with `--theme`. It warns when a design file named in THEME's `source` changed after theme.js. No warning: use theme.js and go to step 2. A warning, or no theme.js: read the design system and write that file.
 
-1. Find the design tokens: colors, fonts, corner radius, spacing. Look in:
-   - Web: CSS custom properties (`:root`, `.dark`), Tailwind v4 `@theme` blocks, `tailwind.config.*`, shadcn `components.json` and the `globals.css` it names.
+1. Find the design tokens: colors, fonts, corner radius, spacing. Search the whole repo: in a monorepo they often sit in a shared package (`packages/ui`, `packages/tokens`), not in the app. Look in:
+   - Web: CSS custom properties (`:root`; dark mode in `.dark`, `[data-theme="dark"]` or `@media (prefers-color-scheme: dark)`), Tailwind v4 `@theme` blocks, `tailwind.config.*`, shadcn `components.json` and the `globals.css` it names, SCSS or Less variables.
+   - Theme objects in code: MUI `createTheme`, Chakra `extendTheme` or `createSystem`, Mantine `createTheme`, the styled-components or Emotion `ThemeProvider` theme, Vanilla Extract, Panda or Stitches tokens.
    - iOS: `*.xcassets/**/*.colorset/Contents.json` (light and dark), SwiftUI `Color`, `Font` and theme files.
    - Android: `res/values/colors.xml`, `res/values-night/`, `themes.xml`, Compose `Color.kt`, `Theme.kt`, `Type.kt`.
+   - Flutter: `ThemeData`, `ColorScheme` and `TextTheme`. React Native: the theme or colors file, React Navigation themes, NativeWind's Tailwind config.
    - Design-token files: `tokens.json`, `*.tokens.json`, Style Dictionary or Figma design-token exports.
-2. Convert every color to `#RRGGBB`:
+
+   If users can pick an accent color or a brand, use the default one.
+2. Write every color as one value CSS reads on its own: `#RRGGBB`, or the app's own `rgb()`, `hsl()` or `oklch()`. `check` fails on anything else, because the screen would paint nothing.
+   - Follow a `var()` to its end. `--color-primary: var(--primary)` and `--primary: var(--orange-600)` mean the value of `--orange-600`.
+   - shadcn on Tailwind v3 stores `--primary: 222 47% 11%` and paints it with `hsl(var(--primary))`. Write `hsl(222 47% 11%)`.
    - Android writes `#AARRGGBB`: drop the first 2 digits. `#FF2F7D4F` is `#2F7D4F`. CSS reads 8 digits as `#RRGGBBAA`, so a copied value turns into another color.
    - An iOS color set gives each channel as `0x2F`, as 0–255, or as 0–1. Multiply 0–1 values by 255.
 3. Fill THEME. Copy the block from the template and set:
@@ -72,7 +78,7 @@ If the project already has `docs/vrd/theme.js`, use it and go to step 2. Otherwi
    | `app` | `name`, and `mark`: 1 or 2 letters for the app icon |
    | `nav` | the real items: `web` sidebar, `ios` tab bar, `android` bottom bar |
    | `web`, `ios`, `android` | only what differs on that platform, like `{radius:{button:999}}` |
-   | `source` | one line, no full stop: the files the values came from. Not shown on the page: it tells the next agent where to look. |
+   | `source` | the design files the values came from, as paths from the project root, separated by commas. Not shown on the page. It tells the next agent where to look, and `--theme` warns when one of them changes after theme.js. |
 
    The app has no dark mode: leave `dark` out, and the screens stay light. A key has no value: leave it out, and KIT uses the neutral look.
 4. Copy the look of the app's own components. Read its real button, card, list row, input, nav bar and tab bar. Put their shape (height, padding, weight, border, shadow, letter case) into `THEME.css`, scoped to `.ours` so other companies' pages stay neutral: `.ours .a-btn{min-height:44px;font-weight:700}`. Change markup only where CSS cannot: `THEME.ui.btn=(t,kind,o)=>…` replaces that helper. A replaced `btn` must keep `o.wide`. Plain HTML and CSS, no framework.

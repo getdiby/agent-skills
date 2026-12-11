@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Agent skills. The first one is VRD: Visual Requirements Doc. Show, Don't Spec.",
-    "version": "0.7.1"
+    "version": "0.8.0"
   },
   "plugins": [
     {
       "name": "vrd",
       "source": "./",
       "description": "Draw a VRD instead of writing a PRD: real screens for every platform, in your app's own look. Play the flow as each person.",
-      "version": "0.7.1",
+      "version": "0.8.0",
       "license": "MIT",
       "homepage": "https://github.com/getdiby/agent-skills",
       "repository": "https://github.com/getdiby/agent-skills",

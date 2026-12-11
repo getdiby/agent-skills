@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Keeps every VRD on one page frame. Pages differ only in THEME (per project), FEATURE (per feature) and their <title>.
 // check also runs THEME, KIT and FEATURE in Node: the page's own data check, and every mock, without a browser.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -10,9 +11,26 @@ const TEMPLATE = join(dirname(fileURLToPath(import.meta.url)), "..", "templates"
 const USAGE = `Usage:
   node vrd.mjs new   <page.html> [--theme theme.js]     copy the template to a new page
   node vrd.mjs sync  <page.html>... [--theme theme.js]  rebuild pages on the template; keep each page's FEATURE, title and THEME
-  node vrd.mjs check <page.html>... [--theme theme.js]  run the page's data check and mocks; fail if its frame or THEME drifted`;
+  node vrd.mjs check <page.html>... [--theme theme.js]  run the page's data check and mocks; fail if its frame or THEME drifted
+With --theme, each command warns when a design file in THEME.source changed after theme.js.`;
 
 const fail = msg => { console.error(msg); process.exit(1); };
+const git = (...a) => execFileSync("git", a, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+// when a file last changed: its last commit while git has it unchanged, else its file date
+const changed = file => {
+  try {
+    const t = git("status", "--porcelain", "--", file) ? "" : git("log", "-1", "--format=%ct", "--", file);
+    if (t) return +t * 1000;
+  } catch {}
+  return statSync(file).mtimeMs;
+};
+// THEME.source names the design files, as paths from the folder vrd.mjs runs in; a newer one means theme.js is out of date
+const staleTheme = (file, source) => {
+  const paths = String(source ?? "").split(/[\s,;()]+/).filter(p => /[./]/.test(p) && existsSync(p) && statSync(p).isFile());
+  if (!paths.length) return console.warn(`${file}: its source names no file found from here, so no one can tell when it is out of date. List the design files as paths from the project root.`);
+  const at = changed(file), newer = paths.filter(p => changed(p) > at);
+  if (newer.length) console.warn(`${file}: may be out of date: ${newer.join(", ")} changed after it. Read the design system again (SKILL.md, step 1), then run sync --theme.`);
+};
 const read = file => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const block = id => new RegExp(`(<script id="${id}">\\n)([\\s\\S]*?)(\\n</script>)`);
 const OWN_HEAD = [/<title>[\s\S]*?<\/title>/, /<meta name="description"[^>]*>/];
@@ -63,6 +81,7 @@ if (t >= 0) {
   } catch (e) {
     fail(`${file}: not a usable theme: ${e.message}`);
   }
+  staleTheme(file, vm.runInNewContext(`${theme}\n;THEME.source`, {}, { timeout: 2000 }));
   args.splice(t, 2);
 }
 if (!["new", "sync", "check"].includes(cmd) || !args.length) fail(USAGE);
