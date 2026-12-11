@@ -3,8 +3,8 @@ import Foundation
 /// One cart per person, from one restaurant at a time.
 @MainActor
 final class Cart: ObservableObject {
-    @Published private(set) var restaurant: Restaurant
-    @Published private(set) var items: [CartItem] = []
+    @Published var restaurant: Restaurant
+    @Published var items: [CartItem] = []
     @Published var group: GroupOrder?
     @Published var promoCode: String?
     @Published var tip: Decimal = 0
