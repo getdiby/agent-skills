@@ -1,6 +1,6 @@
 {
   "name": "vrd",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Draw a VRD instead of writing a PRD: real screens for every platform, in your app's own look. Play the flow as each person.",
   "author": { "name": "getdiby", "url": "https://github.com/getdiby" },
   "homepage": "https://github.com/getdiby/agent-skills",

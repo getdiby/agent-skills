@@ -94,8 +94,8 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 
 A VRD does not load your real components. It is one HTML file with no build step, so it cannot run React, SwiftUI or Compose code. It copies their look instead, one time per project:
 
-1. The agent reads your design system: CSS variables, Tailwind `@theme`, shadcn `globals.css`, iOS color sets, Android `colors.xml` and `Theme.kt`, design-token files.
-2. It saves the values in one file, `docs/vrd/theme.js`: colors for light and dark, the font, corner sizes, spacing, the app name and your real menu items.
+1. The agent reads your design system, in the app or in a shared package: CSS variables, Tailwind `@theme`, shadcn `globals.css`, SCSS, theme objects (MUI, Chakra, Mantine, styled-components), iOS color sets, Android `colors.xml` and `Theme.kt`, Flutter and React Native themes, design-token files.
+2. It saves the values in one file, `docs/vrd/theme.js`: colors for light and dark, the font, corner sizes, spacing, the app name and your real menu items. The file also lists the design files it came from.
 3. It reads your real button, card, list row, input and tab bar, and copies their shape (height, padding, border, shadow) into CSS in the same file.
 4. The kit's parts (`btn`, `card`, `row`, `list` and more) draw with these values. A button in the VRD gets your color, your font and your corners.
 
@@ -103,7 +103,7 @@ A VRD does not load your real components. It is one HTML file with no build step
 
 **What it does not do.**
 
-- It does not follow your design system when it changes. `theme.js` is a snapshot. After a design change, ask the agent to read the design system again and update `theme.js`, then run `sync` (below) to update every page.
+- It does not follow your design system live. `theme.js` is a copy. But `vrd.mjs` warns when one of the design files it came from changed after it, and the agent then reads the design system again. Pages made before keep the look of their day, until you run `sync` (below).
 - It has no real icons or images. Mocks use emoji and simple shapes.
 - A component the kit does not have, the agent draws with plain HTML.
 

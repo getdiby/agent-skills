@@ -1,7 +1,7 @@
 // Lunchbell's look for every VRD, read once from its design system. Put it into every VRD of the project:
 // node <vrd skill>/scripts/vrd.mjs sync docs/vrd/*.html --theme docs/vrd/theme.js
 const THEME={
-  source:"app/globals.css, components/ui/button.tsx and card.tsx, the iOS AccentColor, Android colors.xml and Theme.kt",
+  source:"app/globals.css, components/ui/button.tsx, components/ui/card.tsx, ios/Lunchbell/Assets.xcassets/AccentColor.colorset/Contents.json, android/app/src/main/res/values/colors.xml, android/app/src/main/java/example/lunchbell/ui/theme/Theme.kt",
   app:{name:"Lunchbell",mark:"L"},
   font:{family:'"Manrope",system-ui,sans-serif',url:"https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap",heading:800},
   radius:{control:10,button:12,card:16},

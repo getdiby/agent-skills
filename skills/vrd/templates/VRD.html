@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="VRD 0.7.0">
+<meta name="generator" content="VRD 0.8.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M9 9l7 15 7-15' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Group order</title>
 <meta name="description" content="VRD (Visual Requirements Doc) for Group order: every screen in story order and per platform, each tied to its changes.">
@@ -369,6 +369,8 @@ const themeOk=!!theme&&typeof theme==="object",c=(themeOk&&theme.color)||{},noDa
 const lookOf=(base,over)=>{const t=merge(base,over||{});if(noDark)t.color.dark=t.color.light;return t};
 const LOOK=lookOf(NEUTRAL,themeOk?theme:{});
 const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+// a THEME color must paint on its own: hex, a color function or a color name, never var(), which the page cannot resolve
+const isColor=v=>typeof v==="string"&&!/var\(/i.test(v)&&(/^#([\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i.test(v)||/^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(.+\)$/is.test(v)||/^[a-z]+$/i.test(v));
 {
   const kebab=k=>k.replace(/[A-Z]/g,m=>"-"+m.toLowerCase());
   const vars=t=>{const L=t.color.light,D=t.color.dark||L;return[...Object.keys(L).map(k=>`--a-${kebab(k)}:light-dark(${L[k]},${D[k]??L[k]})`),
@@ -420,6 +422,9 @@ const problems=F=>{
   const p=[],S=F.steps||[],CH=F.chapters||[],PLAT=Object.fromEntries((F.platforms||[]).map(x=>[x.id,x])),RL={},own=(o,k)=>Object.hasOwn(o,k);
   const taken=id=>/^(all|changes|\d+)$/.test(String(id));
   if(!themeOk)p.push("THEME did not load, so the screens use the neutral look. Check the THEME block.");
+  else[["color",theme.color],...["web","ios","android"].map(x=>[x+".color",theme[x]&&theme[x].color])].forEach(([at,c])=>["light","dark"].forEach(m=>
+    Object.entries((c&&c[m])||{}).forEach(([k,v])=>{if(!isColor(v))p.push(`THEME ${at}.${m}.${k} is "${v}": not a CSS color, so it paints nothing.`+
+      (/var\(/i.test(v)?" Write the value var() points to.":/^[\d.]+(deg)?\s/.test(v)?` A shadcn value goes in hsl(): "hsl(${v})".`:""))})));
   ["title","product","version","author","date","headline","chapters","platforms","steps"].forEach(k=>{if(!F[k]||F[k].length===0)p.push(`${k} is missing.`)});
   if(F.kicker)p.push("kicker is gone: the line above the headline is product, version, author and date. Set those and delete kicker.");
   if(!F.tldr||!F.tldr.what)p.push("tldr.what is missing: one line on what we build.");
