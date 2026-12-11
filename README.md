@@ -11,7 +11,7 @@ A VRD is one HTML page per feature. The team reviews pictures, not paragraphs.
 - **A TL;DR first.** Why, what, in scope, not now: one line each. The page adds a status line by itself: what is built, what is missing, how many questions are open.
 - **Watch the flow.** A player shows one screen at a time, with a short note beside it, and steps on by itself.
 - **The storyboard.** Real screen mockups for every platform, in story order, with a tab per platform.
-- **Your app's look.** The screens use your own design system: colors, font, radius, buttons, nav bars.
+- **Your app's look.** The screens copy your design system: colors, font, radius, buttons, nav bars.
 - **Every screen tied to its tickets.** Click a screen to see what changes, its status and its ticket.
 - **Gaps counted.** A change the screens need that no ticket lists turns red. The ticket board counts them: "3 missing".
 
@@ -75,6 +75,23 @@ The red line in this screen is a gap: Android must ask for contact access, and t
 6. **Decisions and open questions.** Small tiles and folds, not essays.
 
 [examples/fernway/README.md](examples/fernway/README.md) shows which line of code made which status.
+
+## Your design system
+
+A VRD does not load your real components. It is one HTML file with no build step, so it cannot run React, SwiftUI or Compose code. It copies their look instead, one time per project:
+
+1. The agent reads your design system: CSS variables, Tailwind `@theme`, shadcn `globals.css`, iOS color sets, Android `colors.xml` and `Theme.kt`, token files.
+2. It saves the values in one file, `docs/vrd/theme.js`: colors for light and dark, the font, corner sizes, spacing, the app name and your real menu items.
+3. It reads your real button, card, list row, input and tab bar, and copies their shape (height, padding, border, shadow) into CSS in the same file.
+4. The kit's parts (`btn`, `card`, `row`, `list` and more) draw with these values. A button in the VRD gets your color, your font and your corners.
+
+**What you get.** Screens that look like your app. They are close drawings, not exact copies. Only the screens wear your look: the page around them stays plain. Every VRD in the project uses the same `theme.js`, so all pages match. Fernway's [theme.js](examples/fernway/docs/vrd/theme.js) gives its screens the Nunito font, round buttons and its green.
+
+**What it does not do.**
+
+- It does not follow your design system when it changes. `theme.js` is a snapshot. After a design change, ask the agent to read the design system again and update `theme.js`, then run `sync` (below) to update every page.
+- It has no real icons or images. Mocks use emoji and simple shapes.
+- A component the kit does not have, the agent draws with plain HTML.
 
 ## The same page in every app
 
