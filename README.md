@@ -11,9 +11,9 @@ A VRD is one HTML page per feature. The team reviews pictures, not paragraphs.
 - **A TL;DR first.** Why, what, in scope, not now: one line each. The page adds a status line by itself: what is built, what is missing, how many questions are open.
 - **Watch the flow.** A player shows one screen at a time, with a short note beside it, and steps on by itself.
 - **The storyboard.** Real screen mockups for every platform, in story order, with a tab per platform.
-- **Your app's look.** The screens use your own design system: colors, font, radius, buttons, nav bars.
-- **Every screen tied to its tickets.** Click a screen to see what changes, its status and its ticket.
-- **Gaps counted.** A change the screens need that no ticket lists turns red. The ticket board counts them: "3 missing".
+- **Your app's look.** The screens copy your design system: colors, font, radius, buttons, nav bars.
+- **A board of the work.** Done, Next, Later. Before there are tickets, it lists the changes from the screens: what is built or already there, and what needs work.
+- **Gaps counted, once there are tickets.** Each change links to its ticket. A change that no ticket lists turns red, and the board counts them: "3 missing".
 
 It is an [Agent Skill](https://agentskills.io). Your coding agent reads your code and your design system, then draws the page. One file, no build step, no framework: open it in a current browser (Chrome 123, Safari 17.5, Firefox 126 or newer).
 
@@ -43,8 +43,10 @@ Or copy `skills/vrd` into your agent's skills folder, for example `.claude/skill
 Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just ask: "Draw a VRD for the plant sitter feature."
 
 1. The first time, the agent reads your design system and saves it as `docs/vrd/theme.js`.
-2. It reads the brief, the tickets and the code of every screen the feature touches, on every platform.
+2. It reads the brief and the code of every screen the feature touches, on every platform. It reads the tickets too, if there are any.
 3. It writes `docs/vrd/<feature>.html`. Ask again later to update the same page: one VRD per feature.
+
+**Vision first, tickets later.** A VRD needs no tickets. Draw it early, so the team agrees on the idea: the TL;DR, the flow and the screens carry it. When the team plans the build, ask the agent to add the tickets. It reads them from your tracker (if it can reach it), a spec or text you paste, and writes them into the page as a snapshot. Then each change links to its ticket, and the board counts the gaps.
 
 ## Example: Plant sitter in Fernway
 
@@ -75,6 +77,23 @@ The red line in this screen is a gap: Android must ask for contact access, and t
 6. **Decisions and open questions.** Small tiles and folds, not essays.
 
 [examples/fernway/README.md](examples/fernway/README.md) shows which line of code made which status.
+
+## Your design system
+
+A VRD does not load your real components. It is one HTML file with no build step, so it cannot run React, SwiftUI or Compose code. It copies their look instead, one time per project:
+
+1. The agent reads your design system: CSS variables, Tailwind `@theme`, shadcn `globals.css`, iOS color sets, Android `colors.xml` and `Theme.kt`, token files.
+2. It saves the values in one file, `docs/vrd/theme.js`: colors for light and dark, the font, corner sizes, spacing, the app name and your real menu items.
+3. It reads your real button, card, list row, input and tab bar, and copies their shape (height, padding, border, shadow) into CSS in the same file.
+4. The kit's parts (`btn`, `card`, `row`, `list` and more) draw with these values. A button in the VRD gets your color, your font and your corners.
+
+**What you get.** Screens that look like your app. They are close drawings, not exact copies. Only the screens wear your look: the page around them stays plain. Every VRD in the project uses the same `theme.js`, so all pages match. Fernway's [theme.js](examples/fernway/docs/vrd/theme.js) gives its screens the Nunito font, round buttons and its green.
+
+**What it does not do.**
+
+- It does not follow your design system when it changes. `theme.js` is a snapshot. After a design change, ask the agent to read the design system again and update `theme.js`, then run `sync` (below) to update every page.
+- It has no real icons or images. Mocks use emoji and simple shapes.
+- A component the kit does not have, the agent draws with plain HTML.
 
 ## The same page in every app
 
