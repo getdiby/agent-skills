@@ -127,7 +127,7 @@ node skills/vrd/scripts/vrd.mjs check docs/vrd/*.html --theme docs/vrd/theme.js
 | `skills/vrd/templates/VRD.html` | The page: THEME, KIT, FEATURE and RENDER blocks, with a worked example |
 | `skills/vrd/scripts/vrd.mjs` | Makes, updates and checks VRD pages |
 | `examples/lunchbell/` | The demo app, its spec, its `theme.js` and its VRD |
-| `.claude-plugin/plugin.json`, `icon.png` | The VRD plugin: its name, version, icon and skill |
+| `.claude-plugin/plugin.json` | The VRD plugin: its name, version, icon and skill |
 | `.claude-plugin/marketplace.json` | The marketplace that lists the plugin, for `/plugin install` |
 
 ## License
