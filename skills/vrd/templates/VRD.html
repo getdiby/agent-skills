@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="VRD 0.3.1">
+<meta name="generator" content="VRD 0.4.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M9 9l7 15 7-15' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Group order</title>
 <meta name="description" content="VRD (Visual Requirements Doc) for Group order: every screen in story order and per platform, each tied to its changes and tickets.">
@@ -262,13 +262,46 @@ a.tk:hover{border-color:var(--mute)}
 .a-dialog{background:var(--a-card);border-radius:calc(var(--a-r-card) * 1.6);padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:8px;margin:auto 0}
 .a-dialog .a-btns{justify-content:flex-end}
 @container (max-width:540px){.a-shell{grid-template-columns:minmax(0,1fr)}.a-side{display:none}}
+[hidden]{display:none!important}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.who button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.who small{font-size:13px;font-weight:500;color:var(--mute)}
+.who .n{font-size:12px;color:var(--mute);background:var(--soft);border-radius:999px;padding:0 8px}
+.who button[aria-pressed=true]{background:var(--vrd);border-color:var(--vrd);color:#fff}
+.who button[aria-pressed=true] small{color:inherit;opacity:.85}
+.who button[aria-pressed=true] .n{color:#fff;background:rgba(255,255,255,.22)}
+.who button:focus-visible,.ovl button:focus-visible{outline:3px solid var(--vrd);outline-offset:2px}
+.tabs-p button:disabled,.who button:disabled{opacity:.4;cursor:default}
+dialog#tkDlg{width:min(1100px,96vw);max-width:none;max-height:min(880px,94vh);padding:0;border:0;border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+dialog#tkDlg[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog#tkDlg::backdrop{background:rgba(10,10,12,.6)}
+.tkhead{display:flex;align-items:flex-start;gap:12px;padding:16px 12px 14px 20px;border-bottom:1px solid var(--line)}
+.tkhead>div{flex:1}
+.tkhead h2{margin:0;font-size:22px;letter-spacing:-.01em}
+.tkhead p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.tkbody{overflow:auto;padding:16px 20px 20px;background:var(--soft)}
+.ovs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.ov{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:8px}
+.ov p{margin:0}
+.ovh span{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ovh b{font-size:16px}
+.ovp{border-radius:10px;padding:6px 10px;background:var(--soft)}
+.ovp b{margin-right:6px}
+.ovp.ask{background:none;border:1px dashed var(--warn)}
+.ovp.ask b{color:var(--warnt)}
+.ovl{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.ovl button{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--soft);border:0;border-radius:999px;padding:4px 12px;cursor:pointer;min-height:32px}
+.flag.fo{background:var(--bg);border:1px solid var(--vrd);color:var(--ink)}
+.q.ovq{border-color:var(--vrd)}
+.q.ovq b{color:var(--ink)}
 @media(max-width:960px){.hero-in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){dialog#viewer{width:100vw;height:100dvh;border-radius:0}.vbody{display:block;overflow:auto}.vstage,.vnotes{overflow:visible}.vnotes{border-left:0;border-top:1px solid var(--line)}.kan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:200px}.cap{padding:8px 8px 10px;gap:6px}.num{width:24px;height:24px;font-size:11px}.ct b{font-size:13px}.ct small{font-size:12px}.flags{top:6px;left:6px}.flag{font-size:10px;padding:2px 6px}}
+@media(max-width:820px){dialog#viewer{width:100vw;height:100dvh;border-radius:0}dialog#tkDlg{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.vbody{display:block;overflow:auto}.vstage,.vnotes{overflow:visible}.vnotes{border-left:0;border-top:1px solid var(--line)}.kan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.who small{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:200px}.cap{padding:8px 8px 10px;gap:6px}.num{width:24px;height:24px;font-size:11px}.ct b{font-size:13px}.ct small{font-size:12px}.flags{top:6px;left:6px}.flag{font-size:10px;padding:2px 6px}}
 @media(max-width:560px){.dia{display:flex;flex-direction:column;align-items:stretch;gap:0}.darr,.ddown{width:2px;height:22px;margin:6px auto;align-self:center}.darr::after{right:auto;top:auto;bottom:-1px;left:50%;transform:translateX(-50%);border:0;border-top:9px solid var(--vrd);border-left:6px solid transparent;border-right:6px solid transparent}.dn.br{margin-left:28px}}
 .pnote{display:none;padding:0 12px 12px;font-size:12px;color:var(--mute)}
 .pnote p{margin:0 0 4px}.pnote ul{margin:0;padding-left:16px}
-@media print{#watch,#scheme,.tabs-p,.cover,#viewer{display:none!important}.sc,.tk,.tile,.qd,.tldr,.dia{break-inside:avoid}.sc:hover{transform:none;box-shadow:none}.pnote{display:block}.hot{animation:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{#watch,#openTk,#scheme,.tabs-p,.who,.cover,#viewer,#tkClose{display:none!important}#tkDlg{display:block!important;position:static!important;width:auto!important;max-height:none!important;margin:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}.tkbody{overflow:visible}.sc,.tk,.tile,.qd,.tldr,.dia{break-inside:avoid}.sc:hover{transform:none;box-shadow:none}.pnote{display:block}.hot{animation:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(prefers-reduced-motion:reduce){.hot{animation:none}.sc{transition:none}.sc:hover{transform:none}}
 </style>
 </head>
@@ -278,14 +311,15 @@ a.tk:hover{border-color:var(--mute)}
 
 <section class="sec" id="flow"><div class="wrap">
   <div class="sechead"><h2>The flow, screen by screen</h2><p id="flowSub"></p></div>
+  <div class="who" role="group" aria-label="Whose journey" id="who"></div>
   <div class="tabs-p" role="tablist" aria-label="Platform" id="tabs"></div>
   <div class="legend" id="legend"></div>
   <div id="board" role="tabpanel" aria-label="Screens"></div>
 </div></section>
 
-<section class="sec soft" id="tickets"><div class="wrap">
-  <div class="sechead"><h2>Tickets</h2><p>Red: changes the screens need that the ticket does not list yet.</p></div>
-  <div class="kan" id="kan"></div>
+<section class="sec soft" id="overlaps"><div class="wrap">
+  <div class="sechead"><h2>Overlaps with what we have</h2><p>Features the app has today that this one touches. Check each one.</p></div>
+  <div class="ovs" id="ovs"></div>
 </div></section>
 
 <section class="sec" id="decisions"><div class="wrap">
@@ -297,6 +331,11 @@ a.tk:hover{border-color:var(--mute)}
   <div class="sechead"><h2>Open questions</h2><p>Click one to see where it stands.</p></div>
   <div id="qs"></div>
 </div></section>
+
+<dialog id="tkDlg" aria-labelledby="tkTitle">
+  <div class="tkhead"><div><h2 id="tkTitle">Tickets</h2><p id="tkSub">Red: changes the screens need that the ticket does not list yet.</p></div><button type="button" class="vx" id="tkClose" aria-label="Close">✕</button></div>
+  <div class="tkbody"><div class="kan" id="kan"></div></div>
+</dialog>
 
 <footer class="foot"><div class="wrap" id="foot"></div></footer>
 
@@ -391,10 +430,14 @@ Object.assign(UI,LOOK.ui||{});
 const TK_ST=["done","progress","todo","later"];
 const problems=F=>{
   if(!F||typeof F!=="object")return["FEATURE did not load. The console shows the error."];
-  const p=[],S=F.steps||[],CH=F.chapters||[],PLAT=Object.fromEntries((F.platforms||[]).map(x=>[x.id,x])),TK={};
+  const p=[],S=F.steps||[],CH=F.chapters||[],PLAT=Object.fromEntries((F.platforms||[]).map(x=>[x.id,x])),TK={},RL={},own=(o,k)=>Object.hasOwn(o,k);
+  const taken=id=>/^(all|tickets|\d+)$/.test(String(id));
   if(!themeOk)p.push("THEME did not load, so the screens use the neutral look. Check the THEME block.");
   ["title","headline","chapters","platforms","steps"].forEach(k=>{if(!F[k]||F[k].length===0)p.push(`${k} is missing.`)});
   if(!F.tldr||!F.tldr.what)p.push("tldr.what is missing: one line on what we build.");
+  Object.keys(PLAT).forEach(id=>{if(taken(id))p.push(`Platform id "${id}" is a word the page uses: pick another.`)});
+  (F.roles||[]).forEach(r=>{if(!r||!r.id||!r.name){p.push("Each role needs an id and a name.");return}
+    if(own(RL,r.id))p.push(`Role ${r.id} is listed twice.`);if(own(PLAT,r.id)||taken(r.id))p.push(`Role id "${r.id}" is a platform id or a word the page uses: pick another.`);RL[r.id]=r});
   (F.tickets||[]).flatMap(g=>g.items||[]).forEach(t=>{
     if(TK[t.id])p.push(`Ticket ${t.id} is on the board twice.`);TK[t.id]=t;
     if(!TK_ST.includes(t.status))p.push(`Ticket ${t.id}: status "${t.status}" is unknown. Use ${TK_ST.join(", ")}.`)});
@@ -407,12 +450,19 @@ const problems=F=>{
     Object.entries(s.v||{}).forEach(([k,v])=>{const w=`${at}, ${k}`;
       if(!PLAT[k])p.push(`${w}: platform "${k}" is not in platforms.`);
       if(!v.who)p.push(`${w}: who is missing.`);
+      if((F.roles||[]).length&&!own(RL,v.role))p.push(v.role?`${w}: role "${v.role}" is not in roles.`:`${w}: role is missing.`);
       if(typeof v.mock!=="function")p.push(`${w}: mock is not a function.`);
       if(!(v.chg||[]).length)p.push(`${w}: no changes listed.`);
       (v.chg||[]).forEach(c=>{
         if(!ST[c[1]])p.push(`${w}: status "${c[1]}" is unknown.`);
         if(c[1]==="gap"&&!(c[2]||[]).length)p.push(`${w}: a gap needs the ticket it belongs to.`);
         (c[2]||[]).forEach(id=>{if(!TK[id])p.push(`${w}: ticket ${id} is not on the board.`)})})})});
+  (F.overlaps||[]).forEach((o,k)=>{const at=`Overlap ${k+1}`;
+    if(!o||!o.feature)p.push(`${at}: feature is missing.`);
+    if(!o||!o.what)p.push(`${at}: what is missing.`);
+    if(!o||(!o.plan&&!o.ask))p.push(`${at}: give a plan or an ask.`);
+    if(!o||!(o.steps||[]).length)p.push(`${at}: steps is empty.`);
+    ((o&&o.steps)||[]).forEach(n=>{if(!Number.isInteger(n)||!S[n-1])p.push(`${at}: step ${n} does not exist.`)})});
   return p;
 };
 return{ST,RANK,LOOK,esc,problems,frames:{web,ios,android,ext},UI};
@@ -422,7 +472,7 @@ const{btn,hot,btns,card,list,row,field,badge,nav,push,toast,seg,photo,avatar,che
 </script>
 
 <!-- FEATURE: the only block that changes per feature. Keep every text short: the screens carry the story.
-  steps[i].v.<platform> = {who, chg:[[what changes, status key from ST, [ticket ids]]], mock:()=>html}; main = the platform the Whole flow shows.
+  steps[i].v.<platform> = {who, role, chg:[[what changes, status key from ST, [ticket ids]]], mock:()=>html}; main = the platform the Whole flow shows.
   Statuses: built, part, todo, gap (needed, but no ticket lists it), same (no work), later. Steps stay in chapter order. -->
 <script id="vrd-feature">
 const MENU=[["🍜","Pho bo","€12.50"],["🥢","Bun cha","€11.80"],["🍚","Com tam","€13.90"],["🥗","Papaya salad","€8.90"],["🥟","Spring rolls","€5.40"],["🧋","Iced tea","€3.20"]];
@@ -448,74 +498,79 @@ diagram:{alt:"Mia shares one link. Three coworkers add their lunch through Lunch
   nodes:[{av:"MI",label:"Mia shares",value:"1 link",note:"in the team chat"},{av:"L",k:"app",label:"through",value:"Lunchbell",note:"collects every order"},{av:"🍜",k:"other",ext:true,label:"Pho Corner gets",value:"1 order",note:"4 lunches, 1 payment"}],
   branch:{from:1,av:"LE",label:"Coworkers add",value:"3 lunches",note:"from the link, no app"}},
 platforms:[{id:"web",name:"Web"},{id:"ios",name:"iOS"},{id:"android",name:"Android"},{id:"partner",name:"Restaurant tablet"},{id:"chat",name:"Team chat",external:true}],
+roles:[{id:"host",name:"Host",who:"Mia"},{id:"guest",name:"Guests",who:"Leo, Priya, Tom"},{id:"restaurant",name:"Restaurant",who:"Pho Corner"}],
 chapters:[{name:"Mia starts it"},{name:"The team adds lunch"},{name:"Checkout"},{name:"Settle up"},{name:"What if…"},{name:"After v1"}],
 steps:[
 {ch:0,title:"Mia starts a group order",main:"ios",
  see:"On the restaurant page, a new card offers a group order.",
  behind:["The card shows on every restaurant that delivers to an office address.","Mia is the host: she pays, and she decides when the order closes."],
- v:{ios:{who:"Mia in the iOS app",chg:[["A group order card on the restaurant page.","built",["LB-24"]]],mock:()=>ios(REST(BANNER),{tab:"Home"})},
-   android:{who:"Mia in the Android app",chg:[["The same card.","todo",["LB-25"]]],mock:()=>android(REST(BANNER),{tab:"Home"})},
-   web:{who:"Mia on the web",chg:[["The web restaurant page stays as today. Group orders start in the apps.","same",[]]],
+ v:{ios:{who:"Mia in the iOS app",role:"host",chg:[["A group order card on the restaurant page.","built",["LB-24"]]],mock:()=>ios(REST(BANNER),{tab:"Home"})},
+   android:{who:"Mia in the Android app",role:"host",chg:[["The same card.","todo",["LB-25"]]],mock:()=>android(REST(BANNER),{tab:"Home"})},
+   web:{who:"Mia on the web",role:"host",chg:[["The web restaurant page stays as today. Group orders start in the apps.","same",[]]],
      mock:()=>web("lunchbell.example/r/pho-corner",`${REST("")}${anno("Same as today","No group orders on the web in v1.")}`,{nav:"Restaurants"})}}},
 {ch:0,title:"Mia sets a deadline and a cap",main:"ios",
  see:"The order closes at 11:30. Each person can spend up to €15.",
  behind:["The deadline gives the restaurant one order, on time.","The cap protects Mia: she never pays more than she agreed to."],
- v:{ios:{who:"Mia in the iOS app",chg:[["The deadline picker.","built",["LB-24"]],["A cap per person.","todo",["LB-24"]]],mock:()=>ios(SETUP("Cancel"))},
-   android:{who:"Mia in the Android app",chg:[["Deadline and cap.","todo",["LB-25"]]],mock:()=>android(SETUP("Back"))}}},
+ v:{ios:{who:"Mia in the iOS app",role:"host",chg:[["The deadline picker.","built",["LB-24"]],["A cap per person.","todo",["LB-24"]]],mock:()=>ios(SETUP("Cancel"))},
+   android:{who:"Mia in the Android app",role:"host",chg:[["Deadline and cap.","todo",["LB-25"]]],mock:()=>android(SETUP("Back"))}}},
 {ch:0,title:"Mia shares the link",main:"chat",
  see:"She posts one link in the team chat. The preview shows the restaurant and the deadline.",
  behind:["The preview comes from tags on the guest page, so it works in any chat app."],
- v:{chat:{who:"The team chat",chg:[["A link preview: restaurant, host and deadline.","todo",["LB-23"]]],
+ v:{chat:{who:"The team chat",role:"guest",chg:[["A link preview: restaurant, host and deadline.","todo",["LB-23"]]],
      mock:()=>ext("Team chat · #lunch",`${note("Today 10:42")}${bubble("Pho for lunch? Add yours by 11:30 🍜",true)}${card(`${photo("🍜")}<b>Mia's group order · Pho Corner</b><br><span class="a-m">Closes 11:30 · ${LINK}</span>`)}`,{phone:true})},
-   ios:{who:"Mia in the iOS app",chg:[["Share the link.","todo",["LB-24"]]],
+   ios:{who:"Mia in the iOS app",role:"host",chg:[["Share the link.","todo",["LB-24"]]],
      mock:()=>ios(`${nav("Group order","Pho Corner")}${card(`${heading("Your group order is open")}${note("Closes at 11:30 · up to €15 a person")}${field("Link",LINK)}${btns(hot("Share link"))}`)}`)}}},
 {ch:1,title:"Leo opens the link",main:"web",
  see:"The link opens a page in his browser. He types his name. No app, no account.",
  behind:["The link is the key. Anyone with it can add food until 11:30.","Lunchbell keeps Leo's name for this order only."],
- v:{web:{who:"Leo in his browser",chg:[["A guest page: no app, no account.","todo",["LB-23"]],["It shows the €15 cap before Leo picks.","gap",["LB-23"]]],
+ v:{web:{who:"Leo in his browser",role:"guest",chg:[["A guest page: no app, no account.","todo",["LB-23"]],["It shows the €15 cap before Leo picks.","gap",["LB-23"]]],
    mock:()=>web(LINK,`${GUEST}${heading("Add your lunch")}${field("Your name","Leo")}${note("Mia pays. You owe her for your food, up to €15.")}${btns(hot("Choose food","primary",{wide:true}))}`,{phone:true})}}},
 {ch:1,title:"Leo adds his lunch",main:"web",
  see:"He picks from the menu. The total shows what is left of his €15.",
- v:{web:{who:"Leo in his browser",chg:[["Pick food from the menu.","todo",["LB-23"]],["The total shows what is left of the cap.","todo",["LB-23"]]],
+ v:{web:{who:"Leo in his browser",role:"guest",chg:[["Pick food from the menu.","todo",["LB-23"]],["The total shows what is left of the cap.","todo",["LB-23"]]],
    mock:()=>web(LINK,`${nav("Pho Corner","Mia's order")}${list(MENU.map(([e,n,p],k)=>row(n,k===0?badge("Added","primary"):p,{lead:avatar(e)})))}${card(row("<b>Your lunch: €12.50</b>","€2.50 left"))}${btns(hot("Add to Mia's order","primary",{wide:true}))}`,{phone:true})}}},
 {ch:1,title:"Mia watches the cart fill up",main:"ios",
  see:"Each lunch shows up under its person's name. Mia gets a push when someone adds food.",
  facts:[["People","4"],["Dishes","5"],["Food","€52.50"]],
- v:{ios:{who:"Mia in the iOS app",chg:[["The group cart, by person.","todo",["LB-24"]],["A push when someone adds food.","todo",["LB-24"]]],mock:()=>ios(CART(push("","Leo added Pho bo to your group order.")))},
-   android:{who:"Mia in the Android app",chg:[["The group cart, by person.","todo",["LB-25"]],["The cart updates live while it is open.","gap",["LB-25"]]],mock:()=>android(CART())}}},
+ v:{ios:{who:"Mia in the iOS app",role:"host",chg:[["The group cart, by person.","todo",["LB-24"]],["A push when someone adds food.","todo",["LB-24"]]],mock:()=>ios(CART(push("","Leo added Pho bo to your group order.")))},
+   android:{who:"Mia in the Android app",role:"host",chg:[["The group cart, by person.","todo",["LB-25"]],["The cart updates live while it is open.","gap",["LB-25"]]],mock:()=>android(CART())}}},
 {ch:2,title:"Mia pays once",main:"ios",
  see:"At 11:30 the order closes. Mia pays for everyone in one checkout.",
  behind:["After 11:30 no one can add food.","Checkout and payment work as they do today."],
- v:{ios:{who:"Mia in the iOS app",chg:[["The order closes at 11:30 and tells Mia.","todo",["LB-24","LB-22"]],["Checkout reads the group cart.","part",["LB-24"]],["Payment stays as today.","same",[]]],
+ v:{ios:{who:"Mia in the iOS app",role:"host",chg:[["The order closes at 11:30 and tells Mia.","todo",["LB-24","LB-22"]],["Checkout reads the group cart.","part",["LB-24"]],["Payment stays as today.","same",[]]],
      mock:()=>ios(`${push("Your group order closed","4 people · 5 dishes · €52.50")}${CHECKOUT}`)},
-   android:{who:"Mia in the Android app",chg:[["Checkout reads the group cart.","todo",["LB-25"]]],mock:()=>android(CHECKOUT)}}},
+   android:{who:"Mia in the Android app",role:"host",chg:[["Checkout reads the group cart.","todo",["LB-25"]]],mock:()=>android(CHECKOUT)}}},
 {ch:2,title:"Pho Corner gets one order",main:"partner",
  see:"The kitchen tablet shows one order, grouped by person.",
  behind:["The restaurant sees first names only."],
- v:{partner:{who:"Pho Corner's kitchen tablet",chg:[["One order, grouped by person.","todo",["LB-26"]],["A name label for each bag.","gap",["LB-26"]],["Accept stays as today.","same",[]]],
+ v:{partner:{who:"Pho Corner's kitchen tablet",role:"restaurant",chg:[["One order, grouped by person.","todo",["LB-26"]],["A name label for each bag.","gap",["LB-26"]],["Accept stays as today.","same",[]]],
    mock:()=>web("partners.lunchbell.example/orders/4821",`${nav("Order #4821","Orders")}${note(badge("Group order · 4 people","primary"))}${list(PEOPLE.map(([a,n,d])=>row(d,n,{lead:avatar(a)})),"One bag per person")}${btns(hot("Accept order"),btn("Call Mia","secondary"))}`,{nav:"Orders",items:["Orders","Menu","Payouts"]})}}},
 {ch:3,title:"Who owes what",main:"ios",
  see:"Each guest sees what they owe Mia. Mia sees who paid her back.",
  behind:["Guests pay Mia back their own way, then tick <i>I paid</i>.","Lunchbell moves no money between people in v1."],
  q:"Guests have no app. How does a nudge reach Priya: a text, an email, or nothing?",qWho:"Product",
- v:{ios:{who:"Mia in the iOS app",chg:[["Who paid Mia back.","todo",["LB-24"]],["A Nudge button.","todo",["LB-24"]]],mock:()=>ios(OWED(),{tab:"Orders"})},
-   web:{who:"Leo in his browser",chg:[["What Leo owes, after checkout.","todo",["LB-23"]],["An I paid button.","todo",["LB-23"]]],
+ v:{ios:{who:"Mia in the iOS app",role:"host",chg:[["Who paid Mia back.","todo",["LB-24"]],["A Nudge button.","todo",["LB-24"]]],mock:()=>ios(OWED(),{tab:"Orders"})},
+   web:{who:"Leo in his browser",role:"guest",chg:[["What Leo owes, after checkout.","todo",["LB-23"]],["An I paid button.","todo",["LB-23"]]],
      mock:()=>web(LINK,`${GUEST}${card(`${heading("Mia paid. You owe her €12.50.")}${note("For your Pho bo. Pay her back your usual way.")}`)}${btns(hot("I paid Mia back","primary",{wide:true}))}`,{phone:true})},
-   android:{who:"Mia in the Android app",chg:[["Who paid Mia back.","todo",["LB-25"]]],mock:()=>android(OWED(btn),{tab:"Orders"})}}},
+   android:{who:"Mia in the Android app",role:"host",chg:[["Who paid Mia back.","todo",["LB-25"]]],mock:()=>android(OWED(btn),{tab:"Orders"})}}},
 {ch:4,title:"What if Priya is late?",main:"web",
  see:"She opens the link at 11:34. The order is closed, and the page says so.",
  behind:["In v1 Mia cannot reopen an order."],
- v:{web:{who:"Priya in her browser",chg:[["A closed page for late guests.","gap",["LB-23"]]],
+ v:{web:{who:"Priya in her browser",role:"guest",chg:[["A closed page for late guests.","gap",["LB-23"]]],
    mock:()=>web(LINK,`${GUEST}${card(`${heading("This order closed at 11:30")}${note("Mia already paid. Ask her to add you next time.")}`)}${btns(hot("Order just for me","secondary",{wide:true}))}`,{phone:true})}}},
 {ch:4,title:"What if Leo goes over €15?",main:"web",
  see:"The cart stops him. He removes something, or he cannot add his lunch.",
- v:{web:{who:"Leo in his browser",chg:[["The cap blocks the order until Leo is under it.","todo",["LB-23"]]],
+ v:{web:{who:"Leo in his browser",role:"guest",chg:[["The cap blocks the order until Leo is under it.","todo",["LB-23"]]],
    mock:()=>web(LINK,`${nav("Pho Corner","Mia's order")}${list([row("Pho bo","€12.50",{lead:avatar("🍜")}),row("Spring rolls","€5.40",{lead:avatar("🥟")})],"Your lunch")}${card(row("<b>€17.90</b>",badge("€2.90 over the cap","bad")))}${btns(hot("Remove spring rolls","secondary",{wide:true}))}${note("Mia set a cap of €15 a person.")}`,{phone:true})}}},
 {ch:5,title:"Later: repeat last Friday's order",main:"ios",
  see:"After v1, Mia can start last week's group order again in one tap.",
- v:{ios:{who:"Mia in the iOS app",chg:[["Repeat a group order.","later",["LB-28"]]],
+ v:{ios:{who:"Mia in the iOS app",role:"host",chg:[["Repeat a group order.","later",["LB-28"]]],
    mock:()=>ios(`${nav("Orders")}${card(`<div class="a-rl">${avatar("🔁")}<span><b>Last Friday: Pho Corner</b><br><span class="a-m">4 people · €52.50</span></span></div>${btns(btn("Repeat for the team"))}`)}${anno("After v1","Repeat a group order in one tap.")}`,{tab:"Orders"})}}}
 ],
+overlaps:[
+  {feature:"The cart",steps:[1,6],what:"Lunchbell has one cart per person. Mia may already have food in hers.",plan:"The group order gets its own cart. Mia's cart stays as it was."},
+  {feature:"Promo codes",steps:[7],what:"Checkout takes one promo code per order.",plan:"Mia's code counts for the whole order. Guests cannot add one."},
+  {feature:"Order again",steps:[12],what:"Each past order on the Orders tab has an Order again button.",ask:"On a group order, does it repeat Mia's lunch only, or the whole group?",who:"Product"}],
 decisions:[
   ["Guest account","None: the link is enough","Coworkers just want lunch. A sign-up loses them."],
   ["Who pays","The host, for everyone","One payment, one delivery, one tip."],
@@ -537,7 +592,7 @@ tickets:[
 questions:[
   ["Delivery and tip","Split them between the guests, or does the host pay them?","Product"],
   ["Allergies","Show each guest's allergy note to the restaurant?","Restaurants"]],
-sources:`Spec <code>docs/specs/group-order.md</code> · today's screens: <code>app/r/[slug]/page.tsx</code>, <code>ios/Lunchbell/Restaurant/RestaurantView.swift</code>, <code>ios/Lunchbell/GroupOrder/GroupOrderSetupView.swift</code>, <code>ios/Lunchbell/Checkout/CheckoutView.swift</code>, <code>android/…/restaurant/RestaurantScreen.kt</code>, <code>partners/app/orders/[id]/page.tsx</code> · Lunchbell, its people, its restaurant and its tickets are made up.`
+sources:`Spec <code>docs/specs/group-order.md</code> · today's screens: <code>app/r/[slug]/page.tsx</code>, <code>ios/Lunchbell/Restaurant/RestaurantView.swift</code>, <code>ios/Lunchbell/GroupOrder/GroupOrderSetupView.swift</code>, <code>ios/Lunchbell/Checkout/CheckoutView.swift</code>, <code>ios/Lunchbell/Cart/CartStore.swift</code>, <code>ios/Lunchbell/Orders/OrdersView.swift</code>, <code>android/…/restaurant/RestaurantScreen.kt</code>, <code>partners/app/orders/[id]/page.tsx</code> · Lunchbell, its people, its restaurant and its tickets are made up.`
 };
 </script>
 
@@ -553,15 +608,17 @@ if(!F||typeof F!=="object")break render;
 const S=F.steps||[],CH=F.chapters||[],PL=F.platforms||[];
 const PLAT=Object.fromEntries(PL.map(p=>[p.id,p]));
 const TABS=[["all","Whole flow"],...PL.filter(p=>!p.external).map(p=>[p.id,p.name])];
-const TNAME=Object.fromEntries(TABS);
+const TNAME=Object.fromEntries(TABS),isTab=k=>Object.hasOwn(TNAME,k);
+const ROLES=(F.roles||[]).filter(r=>r&&r.id),RL=Object.fromEntries(ROLES.map(r=>[r.id,r])),isRole=k=>Object.hasOwn(RL,k);
 const TKS=Object.fromEntries((F.tickets||[]).flatMap(g=>g.items||[]).map(t=>[t.id,t]));
 const ORDER=["built","part","todo","gap","same","later"];
 const stOf=k=>ST[k]||[`Unknown status: ${k}`,"s-bad"];
 
 
 const vStatus=v=>(v.chg||[]).reduce((a,c)=>(RANK[c[1]]??6)>RANK[a]?c[1]:a,"later");
-const pkOf=(s,t)=>t==="all"?s.main:t;
-const has=(s,t)=>!!(s.v&&s.v[pkOf(s,t)]&&PLAT[pkOf(s,t)]);
+// the view a step shows for a tab and a role; the Whole flow shows main, or else the first view of that role
+const pkOf=(s,t=tab,r=rl)=>{const v=s.v||{},ok=k=>!!(v[k]&&PLAT[k]&&(!r||v[k].role===r));return t!=="all"?(ok(t)?t:""):ok(s.main)?s.main:r?PL.map(p=>p.id).find(ok)||"":""};
+const has=(s,t,r)=>!!pkOf(s,t,r);
 const plain=h=>h.replace(/<[^>]+>/g,"");
 const tkUrl=id=>{const b=F.ticketBase||"",n=(String(id).match(/(\d+)\D*$/)||[])[1]||"";return !b?"":b.includes("{")?b.replace("{id}",encodeURIComponent(id)).replace("{n}",n):b+encodeURIComponent(id)};
 const tkLink=id=>tkUrl(id)?`<a href="${esc(tkUrl(id))}" target="_blank" rel="noopener">${esc(id)}</a>`:esc(id);
@@ -570,13 +627,14 @@ const stPill=s=>`<span class="state ${stOf(s)[1]}">${stOf(s)[0]}</span>`;
 const draw=v=>{try{return v.mock()}catch(e){console.error("VRD: a mock failed:",e);return `<div class="mockerr">This mock failed: ${e.message}</div>`}};
 const shot=v=>`<div class="shot">${draw(v)}</div>`;
 const isPhone=sh=>!!(sh&&sh.querySelector(":scope>[data-frame=phone]"));
-const allChg=S.flatMap((s,i)=>Object.entries(s.v||{}).flatMap(([p,v])=>(v.chg||[]).map(c=>({i,p,text:c[0],st:c[1],tk:c[2]||[]}))));
+const allChg=S.flatMap((s,i)=>Object.entries(s.v||{}).flatMap(([p,v])=>(v.chg||[]).map(c=>({i,p,r:v.role,text:c[0],st:c[1],tk:c[2]||[]}))));
 const split=t=>{const m=t.match(/^(.*?\?)\s+([\s\S]*)$/);return m?[m[1],m[2]]:[t,""]};
+const OV=(F.overlaps||[]).filter(Boolean),ovOf=i=>OV.filter(o=>(o.steps||[]).includes(i+1));
 const qs=[...S.map((s,i)=>s.q?{i,head:split(s.q)[0],body:split(s.q)[1],who:s.qWho||"Team"}:null).filter(Boolean),...(F.questions||[]).map(([head,body,who])=>({head,body,who}))];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PLAYI='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg>';
 const PAUSEI='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/></svg>';
-let tab="all",cur=0,playing=false,timer=0;
+let tab="all",rl="",cur=0,playing=false,timer=0;
 const avail=()=>S.map((s,i)=>has(s,tab)?i:-1).filter(i=>i>=0);
 
 // hero: headline beside a picture of what flows where
@@ -590,22 +648,30 @@ dia+="</div>";
 // TL;DR: the author's four lines, then a status line counted from the steps, tickets and questions
 const T=F.tldr||{},work=allChg.filter(c=>c.st!=="same"),cnt=k=>work.filter(c=>c.st===k).length,tkAll=Object.values(TKS),tkDone=tkAll.filter(t=>t.status==="done").length;
 const status=work.length?`<span class="tl-bar" aria-hidden="true">${ORDER.filter(cnt).map(k=>`<i class="b-${k}" style="flex:${cnt(k)}"></i>`).join("")}</span>`+[`${cnt("built")} of ${work.length} changes built`,
-  cnt("gap")?`<a href="#tickets" class="red">${cnt("gap")} missing from tickets</a>`:"",tkAll.length?`${tkDone} of ${tkAll.length} tickets done`:"",
+  cnt("gap")?`<a href="#tickets" class="red">${cnt("gap")} missing from tickets</a>`:"",
+  OV.length?`<a href="#overlaps">${OV.length} overlap${OV.length>1?"s":""} with what we have</a>`:"",
   qs.length?`<a href="#questions">${qs.length} open question${qs.length>1?"s":""}</a>`:""].filter(Boolean).join(" · "):"";
+const showTk=!!(tkAll.length||allChg.length||(F.later||[]).length);
 const tl=[["Why",T.why],["What",T.what],["In scope",T.scope],["Not now",T.out],["Status",status]].filter(r=>r[1]);
-$("#hero").innerHTML=`<div><p class="kick">${F.kicker||""}</p><h1>${F.headline}</h1>${tl.length?`<section class="tldr" aria-labelledby="tlh"><h2 id="tlh">TL;DR</h2><dl>${tl.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>`:""}<button type="button" class="cb dark" id="watch">${PLAYI}Watch the flow</button></div>${D.nodes.length?dia:""}`;
+$("#hero").innerHTML=`<div><p class="kick">${F.kicker||""}</p><h1>${F.headline}</h1>${tl.length?`<section class="tldr" aria-labelledby="tlh"><h2 id="tlh">TL;DR</h2><dl>${tl.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>`:""}<div class="acts"><button type="button" class="cb dark" id="watch">${PLAYI}Watch the flow</button>${showTk?`<button type="button" class="cb" id="openTk">${tkAll.length?`Tickets · ${tkDone} of ${tkAll.length} done`:"Work board"}</button>`:""}</div></div>${D.nodes.length?dia:""}`;
 
 // storyboard
 const tabsEl=$("#tabs"),board=$("#board");
 const mbar=t=>{const c={};S.forEach(s=>{if(has(s,t)){const k=vStatus(s.v[pkOf(s,t)]);c[k]=(c[k]||0)+1}});return `<span class="mb" aria-hidden="true">${ORDER.filter(k=>c[k]).map(k=>`<i class="b-${k}" style="flex:${c[k]}"></i>`).join("")}</span>`};
-tabsEl.innerHTML=TABS.map(([k,n])=>`<button type="button" role="tab" data-t="${esc(k)}" aria-controls="board" aria-selected="false">${esc(n)}<span class="n">${S.filter(s=>has(s,k)).length}</span>${mbar(k)}</button>`).join("");
+tabsEl.innerHTML=TABS.map(([k,n])=>`<button type="button" role="tab" data-t="${esc(k)}" aria-controls="board" aria-selected="false">${esc(n)}<span class="n"></span><span class="mb"></span></button>`).join("");
+const whoEl=$("#who");whoEl.hidden=ROLES.length<2;
+if(ROLES.length>1)whoEl.innerHTML=[["","Everyone",""],...ROLES.map(r=>[r.id,r.name,r.who||""])].map(([id,n,w])=>`<button type="button" data-r="${esc(id)}" aria-pressed="false">${esc(n)}${w?`<small>${esc(w)}</small>`:""}<span class="n"></span></button>`).join("");
+function counts(){
+  tabsEl.querySelectorAll("button").forEach(b=>{const t=b.dataset.t,n=S.filter(s=>has(s,t)).length;b.querySelector(".n").textContent=n;b.querySelector(".mb").outerHTML=mbar(t);b.disabled=!n;b.setAttribute("aria-selected",String(t===tab))});
+  whoEl.querySelectorAll("button").forEach(b=>{const r=b.dataset.r,n=S.filter(s=>has(s,"all",r)).length;b.querySelector(".n").textContent=n;b.disabled=!n;b.setAttribute("aria-pressed",String(r===rl))});
+}
 const root=document.documentElement,darkNow=()=>root.dataset.scheme?root.dataset.scheme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
 $("#legend").innerHTML=ORDER.filter(k=>allChg.some(c=>c.st===k)).map(k=>`<span><i class="dot d-${k}"></i>${ST[k][0]}</span>`).join("")+(PL.some(p=>p.external)?`<span><i class="lx"></i>Not built by us</span>`:"")+`<button type="button" class="lk" id="scheme"></button>`;
 const schemeBtn=$("#scheme"),schemeLabel=()=>{schemeBtn.textContent=darkNow()?"☀ Light mode":"☾ Dark mode"};
 schemeBtn.addEventListener("click",()=>{root.dataset.scheme=darkNow()?"light":"dark";schemeLabel()});schemeLabel();
 function scard(i){
-  const s=S[i],pk=pkOf(s,tab),v=s.v[pk],st=vStatus(v),P=PLAT[pk];
-  const flags=(st==="gap"?`<span class="flag s-bad">Missing from ticket</span>`:"")+(P.external?`<span class="flag ext">${esc(P.name)}</span>`:"")+(s.q?`<span class="flag fq">Open question</span>`:"");
+  const s=S[i],pk=pkOf(s),v=s.v[pk],st=vStatus(v),P=PLAT[pk];
+  const flags=(st==="gap"?`<span class="flag s-bad">Missing from ticket</span>`:"")+(P.external?`<span class="flag ext">${esc(P.name)}</span>`:"")+(s.q?`<span class="flag fq">Open question</span>`:"")+(ovOf(i).length?`<span class="flag fo">Overlap</span>`:"");
   return `<article class="sc st-${st}"><div class="thumb" inert>${shot(v)}</div>${flags?`<div class="flags">${flags}</div>`:""}<div class="cap"><span class="num d-${st}">${i+1}</span><span class="ct"><b>${s.title}</b><small>${v.who}</small></span></div><div class="pnote"><p>${s.see}</p><ul>${(v.chg||[]).map(c=>`<li>${c[0]} <b>${stOf(c[1])[0]}</b>${(c[2]||[]).length?" · "+c[2].map(esc).join(", "):""}</li>`).join("")}</ul></div><button type="button" class="cover" data-i="${i}" aria-label="Open step ${i+1}: ${esc(plain(s.title||""))}. ${stOf(st)[0]}"></button></article>`;
 }
 function fitShot(sh,bw,bh,max){sh.style.zoom=1;const w=sh.offsetWidth,h=sh.offsetHeight;if(w&&h)sh.style.zoom=Math.min(bw/w,bh/h,max)}
@@ -616,18 +682,30 @@ function fitAll(){
   sh.forEach((s,k)=>{const[w,h,bw,bh]=m[k];if(w&&h)s.style.zoom=Math.min(bw/w,bh/h,1)});
 }
 function renderBoard(){
-  const a=avail(),ch=allChg.filter(x=>x.p===tab),g=ch.filter(x=>x.st==="gap").length;
-  $("#flowSub").innerHTML=tab==="all"?`${a.length} screens. Click one to open it, or press Watch the flow.`:`${TNAME[tab]}: ${a.length} screens, ${ch.length} changes${g?`, <b class="red">${g} missing from tickets</b>`:""}.`;
+  const a=avail(),ch=allChg.filter(x=>x.p===tab&&(!rl||x.r===rl)),g=ch.filter(x=>x.st==="gap").length,who=rl?` · ${esc(RL[rl].name)}`:"";
+  const nm=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
+  $("#flowSub").innerHTML=tab==="all"?`${nm(a.length,"screen")}${who}. Click one to open it, or press Watch the flow.`:`${TNAME[tab]}${who}: ${nm(a.length,"screen")}, ${nm(ch.length,"change")}${g?`, <b class="red">${g} missing from tickets</b>`:""}.`;
   board.innerHTML=CH.map((c,k)=>{const idx=a.filter(i=>S[i].ch===k);return idx.length?`<div class="chap"><h3 class="chh">${c.name}</h3><div class="grid">${idx.map(scard).join("")}</div></div>`:""}).join("");
   fitAll();
 }
 function setTab(t,hash=true){
   tab=t;
-  tabsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));
-  renderBoard();
-  if(hash)setHash(t);
+  counts();renderBoard();
+  if(hash)setHash(loc());
 }
+function setRole(r){
+  rl=r;
+  if(!S.some(s=>has(s)))tab="all";
+  counts();renderBoard();setHash(loc());
+}
+// hash: #<tab>[/<role>][/<step>], like #all/guest/4; #tickets opens the board
+const loc=n=>[tab,rl,n].filter(Boolean).join("/");
 function setHash(h){try{history.replaceState(null,"","#"+h)}catch(e){}}
+function reveal(i,p){
+  const s=S[i],t=p&&isTab(p)&&s.v[p]?p:p&&s.v&&s.v[p]?"all":has(s)?tab:"all";
+  if(rl&&(p&&s.v&&s.v[p]?s.v[p].role!==rl:!has(s,t)))rl="";
+  setTab(t);show(i);
+}
 
 // viewer: one screen large, with short notes
 const dlg=$("#viewer"),vStage=$("#vStage"),vScreen=$("#vScreen"),vNotes=$("#vNotes"),vPrev=$("#vPrev"),vNext=$("#vNext"),vPlay=$("#vPlay");
@@ -640,7 +718,7 @@ function fitView(){
 }
 function show(i){
   cur=i;
-  const s=S[i],pk=pkOf(s,tab),v=s.v[pk],P=PLAT[pk],st=vStatus(v),a=avail(),k=a.indexOf(i);
+  const s=S[i],pk=pkOf(s),v=s.v[pk],P=PLAT[pk],st=vStatus(v),a=avail(),k=a.indexOf(i);
   $("#vCount").innerHTML=`<b>${k+1}</b> of ${a.length} · ${CH[s.ch]?.name||""}`;
   const tag=$("#vTag");tag.className="tag "+(P.external?"ext":"ours");
   tag.textContent=P.external?`${P.name} · not built by us`:st==="same"?"Stays as today":st==="later"?"Later":`${P.name} screen`;
@@ -650,12 +728,13 @@ function show(i){
     `<div class="chg"><h3>${esc(P.external?P.name:"What changes on "+P.name)}</h3>${v.chg.map(c=>`<div class="cr"><span>${c[0]}</span><div class="crm">${stPill(c[1])}${(c[2]||[]).length?`<small>${tkText(c[2],c[1])}</small>`:""}</div></div>`).join("")}</div>`+
     (s.facts?`<div class="facts">${s.facts.map(([x,y])=>`<span>${x}</span><b>${y}</b>`).join("")}${s.factsNote?`<small>${s.factsNote}</small>`:""}</div>`:"")+
     (s.q?`<div class="q"><b>Open question</b>${s.q}</div>`:"")+
+    ovOf(i).map(o=>`<div class="q ovq"><b>Overlaps with ${o.feature}</b>${o.what} ${o.ask?`<i>Open:</i> ${o.ask}`:`<i>Plan:</i> ${o.plan||""}`}</div>`).join("")+
     (s.behind&&s.behind.length?`<details class="how"><summary>How it works</summary><ul>${s.behind.map(b=>`<li>${b}</li>`).join("")}</ul></details>`:"")+
     (others.length?`<p class="also">Also on: ${others.map(x=>`<button type="button" data-t="${esc(x)}">${esc(PLAT[x].name)}</button>`).join("")}</p>`:"");
   vNotes.scrollTop=0;
   vPrev.disabled=k<=0;vNext.disabled=k>=a.length-1;
   if(!dlg.open)dlg.showModal();
-  setHash(tab+"/"+(i+1));
+  setHash(loc(i+1));
   fitView();
 }
 const step=d=>{const a=avail(),n=a[a.indexOf(cur)+d];if(n!==undefined)show(n)};
@@ -673,17 +752,18 @@ vPrev.addEventListener("click",()=>manual(-1));
 vNext.addEventListener("click",()=>manual(1));
 vPlay.addEventListener("click",()=>setPlay(!playing));
 $("#vClose").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("close",()=>{setPlay(false);setHash(tab);board.querySelector(`.cover[data-i="${cur}"]`)?.focus()});
+dlg.addEventListener("close",()=>{setPlay(false);setHash(loc());board.querySelector(`.cover[data-i="${cur}"]`)?.focus()});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){manual(1);e.preventDefault()}else if(e.key==="ArrowLeft"){manual(-1);e.preventDefault()}});
 vScreen.addEventListener("click",e=>{if(e.target.closest(".hot"))manual(1)});
-vNotes.addEventListener("click",e=>{const b=e.target.closest(".also button");if(b){setPlay(false);setTab(b.dataset.t);show(cur)}});
+vNotes.addEventListener("click",e=>{const b=e.target.closest(".also button");if(b){setPlay(false);reveal(cur,b.dataset.t)}});
 board.addEventListener("click",e=>{const b=e.target.closest(".cover");if(b){setPlay(false);show(+b.dataset.i)}});
 $("#watch").addEventListener("click",()=>{const a=avail();if(a.length){show(a[0]);setPlay(true)}});
-tabsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.t)});
+tabsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)setTab(b.dataset.t)});
+whoEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)setRole(b.dataset.r)});
 tabsEl.addEventListener("keydown",e=>{
   if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
-  const bs=[...tabsEl.querySelectorAll("button")],k=bs.findIndex(b=>b.dataset.t===tab);
+  const bs=[...tabsEl.querySelectorAll("button:not(:disabled)")],k=bs.findIndex(b=>b.dataset.t===tab);
   const n=bs[(k+(e.key==="ArrowRight"?1:-1)+bs.length)%bs.length];n.focus();setTab(n.dataset.t);e.preventDefault();
 });
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fitAll();if(dlg.open)fitView()},120)});
@@ -699,24 +779,34 @@ const COLS=[["Done",t=>t.status==="done"],["Next",t=>t.status==="todo"||t.status
 $("#kan").innerHTML=COLS.map(([n,f],c)=>{const ts=Object.values(TKS).filter(f),extra=c===2?(F.later||[]):[];return `<div class="col"><h3>${n}<span>${ts.length+extra.length}</span></h3>${ts.map(tkCard).join("")}${extra.map(x=>`<div class="lt">${x}</div>`).join("")}</div>`}).join("");
 $("#dec").innerHTML=(F.decisions||[]).map(([a,b,why])=>`<div class="tile"${why?` title="${esc(plain(why))}"`:""}><span>${a}</span><b>${b}</b></div>`).join("");
 $("#qs").innerHTML=qs.map(q=>`<details class="qd"><summary><span class="qt">${q.head}</span><span class="qw">${q.who||""}</span></summary><div class="qb">${q.body}${q.i!=null?`<button type="button" data-i="${q.i}">See screen ${q.i+1}</button>`:""}</div></details>`).join("");
-$("#tickets").hidden=!tkAll.length&&!allChg.length&&!(F.later||[]).length;
+const tkDlg=$("#tkDlg");
+const openTk=()=>{if(!showTk)return;if(dlg.open)dlg.close();if(!tkDlg.open)tkDlg.showModal();setHash("tickets")};
+$("#tkClose").addEventListener("click",()=>tkDlg.close());
+tkDlg.addEventListener("click",e=>{if(e.target===tkDlg)tkDlg.close()});
+tkDlg.addEventListener("close",()=>{if(!dlg.open){setHash(loc());$("#openTk")?.focus()}});
+document.addEventListener("click",e=>{if(e.target.closest('a[href="#tickets"],#openTk')){e.preventDefault();openTk()}});
 // no tickets yet: the board lists the screens' changes instead, so a vision VRD still shows what is there and what needs work
 if(!tkAll.length){
   const WK=[["Done",["built","same"]],["Next",["part","todo","gap"]],["Later",["later"]]];
   const wk=c=>`<li><button type="button" class="wk" data-i="${c.i}" data-p="${esc(c.p)}" aria-label="${esc(plain(c.text))} ${stOf(c.st)[0]}"><i class="dot d-${c.st}"></i><span>${c.text}</span></button></li>`;
   const grp=cs=>PL.map(P=>{const g=cs.filter(c=>c.p===P.id);return g.length?`<div class="tk wkg"><b class="wkh">${esc(P.name)}<span>${g.length}</span></b><ul>${g.map(wk).join("")}</ul></div>`:""}).join("");
-  $("#tickets h2").textContent="Work";$("#tickets .sechead p").textContent="From the screens: what is built or already there, and what needs work. Click a line to open its screen.";
+  $("#tkTitle").textContent="Work";$("#tkSub").textContent="From the screens: what is built or already there, and what needs work. Click a line to open its screen.";
   $("#kan").innerHTML=WK.map(([n,ks],c)=>{const cs=allChg.filter(x=>ks.includes(x.st)),extra=c===2?(F.later||[]):[];return `<div class="col"><h3>${n}<span>${cs.length+extra.length}</span></h3>${grp(cs)}${extra.map(x=>`<div class="lt">${x}</div>`).join("")}</div>`}).join("");
-  $("#kan").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const p=b.dataset.p;setTab(TABS.some(t=>t[0]===p)?p:"all");show(+b.dataset.i)});
+  $("#kan").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;tkDlg.close();reveal(+b.dataset.i,b.dataset.p)});
 }
 $("#decisions").hidden=!(F.decisions||[]).length;$("#questions").hidden=!qs.length;
-$("#qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;if(!has(S[i],tab))setTab("all");show(i)});
+$("#qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)reveal(+b.dataset.i)});
+$("#ovs").innerHTML=OV.map(o=>`<div class="ov"><p class="ovh"><span>Overlaps with</span><b>${o.feature}</b></p><p>${o.what}</p>${o.ask?`<p class="ovp ask"><b>Open</b>${o.ask}${o.who?` <span class="qw">${esc(o.who)}</span>`:""}</p>`:`<p class="ovp"><b>Plan</b>${o.plan||""}</p>`}<p class="ovl">${(o.steps||[]).filter(n=>S[n-1]).map(n=>`<button type="button" data-i="${n-1}">See screen ${n}</button>`).join("")}</p></div>`).join("");
+$("#overlaps").hidden=!OV.length;
+$("#ovs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)reveal(+b.dataset.i)});
 $("#foot").innerHTML=`Screens are mockups for direction, not final designs. They wear the app's look: ${esc(String(LOOK.source).replace(/\.$/,""))}. A dashed frame is another company's page. A dashed violet box marks a change. Sources: ${F.sources||"—"} · Drawn as a VRD, a Visual Requirements Doc.`;
 
 setPlay(false);
-const[h,n]=location.hash.slice(1).split("/");
-if(TNAME[h]){setTab(h,false);if(h!=="all")requestAnimationFrame(()=>$("#flow").scrollIntoView())}else setTab("all",false);
-if(n&&S[n-1]&&has(S[n-1],tab))show(n-1);
+const parts=location.hash.slice(1).split("/"),h=parts[0],r0=parts.find(isRole),n=parts.find(x=>/^\d+$/.test(x));
+if(r0)rl=r0;
+if(isTab(h)&&S.some(s=>has(s,h))){setTab(h,false);if(h!=="all"||rl)requestAnimationFrame(()=>$("#flow").scrollIntoView())}else setTab("all",false);
+if(n&&S[n-1]&&has(S[n-1]))show(n-1);
+if(h==="tickets")openTk();
 }
 </script>
 </body>

@@ -14,6 +14,7 @@ struct CheckoutView: View {
                 }
                 LabeledContent("Delivery", value: cart.delivery.formatted(.currency(code: "EUR")))
                 TipPicker(tip: $cart.tip)
+                PromoCodeField(code: $cart.promoCode)
             }
             AddressRow(address: cart.address)
             PayButton(total: cart.total)
