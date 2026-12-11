@@ -94,7 +94,7 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 
 A VRD does not load your real components. It is one HTML file with no build step, so it cannot run React, SwiftUI or Compose code. It copies their look instead, one time per project:
 
-1. The agent reads your design system: CSS variables, Tailwind `@theme`, shadcn `globals.css`, iOS color sets, Android `colors.xml` and `Theme.kt`, token files.
+1. The agent reads your design system: CSS variables, Tailwind `@theme`, shadcn `globals.css`, iOS color sets, Android `colors.xml` and `Theme.kt`, design-token files.
 2. It saves the values in one file, `docs/vrd/theme.js`: colors for light and dark, the font, corner sizes, spacing, the app name and your real menu items.
 3. It reads your real button, card, list row, input and tab bar, and copies their shape (height, padding, border, shadow) into CSS in the same file.
 4. The kit's parts (`btn`, `card`, `row`, `list` and more) draw with these values. A button in the VRD gets your color, your font and your corners.
@@ -127,7 +127,8 @@ node skills/vrd/scripts/vrd.mjs check docs/vrd/*.html --theme docs/vrd/theme.js
 | `skills/vrd/templates/VRD.html` | The page: THEME, KIT, FEATURE and RENDER blocks, with a worked example |
 | `skills/vrd/scripts/vrd.mjs` | Makes, updates and checks VRD pages |
 | `examples/lunchbell/` | The demo app, its spec, its `theme.js` and its VRD |
-| `.claude-plugin/marketplace.json` | Lists each skill of this repo as its own Claude Code plugin |
+| `.claude-plugin/plugin.json`, `icon.png` | The VRD plugin: its name, version, icon and skill |
+| `.claude-plugin/marketplace.json` | The marketplace that lists the plugin, for `/plugin install` |
 
 ## License
 
