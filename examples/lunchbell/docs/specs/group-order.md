@@ -1,6 +1,6 @@
 # Group order
 
-Epic LB-20 · status on 11 Dec 2026 · Lunchbell is a made-up app.
+Draft · 11 Dec 2026 · Lunchbell is a made-up app.
 
 ## Problem
 
@@ -26,19 +26,6 @@ Not in v1: splitting the payment, paying back inside Lunchbell, more than one re
 | Cap | A hard limit per person | The host never pays more than she agreed to. |
 | Deadline | The host sets it; the cart locks | The restaurant needs one order, on time. |
 | Where it starts | The apps only in v1 | Most group orders start on a phone. |
-
-## Tickets
-
-| Id | Title | Status |
-| --- | --- | --- |
-| LB-21 | Spec: group order flow and limits | Done |
-| LB-22 | Backend: group carts, guests, one checkout | Done |
-| LB-23 | Web: guest page (join, add food, what you owe) | Next |
-| LB-24 | iOS: start, watch the cart, check out | In progress |
-| LB-25 | Android: start, watch the cart, check out | After LB-24 |
-| LB-26 | Restaurant tablet: show group orders | Next |
-| LB-27 | Launch: events, end-to-end tests, flag | Last |
-| LB-28 | Repeat a group order | Later |
 
 ## Open questions
 
