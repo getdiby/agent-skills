@@ -4,18 +4,18 @@
 
 Don't write a PRD. Draw a VRD.
 
-![The top of a VRD: a headline, a TL;DR with a status line, "Play the flow as" buttons for each person, and a small flow diagram](docs/hero.png)
+![The top of a VRD: a headline, a TL;DR, "Play the flow as" buttons for each person, and a small flow diagram](docs/hero.png)
 
 A VRD is one HTML page per feature. The team reviews pictures, not paragraphs. Anyone should get it in 3 minutes.
 
 **[See the live example →](https://getdiby.github.io/agent-skills/examples/lunchbell/docs/vrd/group-order.html)**
 
-- **A TL;DR first.** Why, what, in scope, not now: one line each. The page adds a status line by itself: how much is built, how many overlaps, how many open questions.
+- **A TL;DR first.** Why, what, in scope, not now: one line each.
 - **Play the flow as each person.** Pick a person, like a player in a game: the host, a guest, the restaurant. Play their journey one screen at a time, across every app they touch. At the end, a "journey done" card offers the next person.
 - **The storyboard.** Real screen mockups for every platform, in story order, with a tab per platform and a filter per person.
 - **Overlaps with what you have.** The features your app has today that this one touches, each with the plan or the open question.
 - **Your app's look.** The screens copy your design system: colors, font, radius, buttons, nav bars.
-- **A board of the work, one click away.** Done, Next, Later, in a pop-up, so the page stays short. It lists the changes from the screens: what is built or already there, and what needs work.
+- **All changes, one click away.** Every change from the screens, per platform, in a pop-up, so the page stays short.
 
 It is an [Agent Skill](https://agentskills.io). Your coding agent reads your code and your design system, then draws the page. One file, no build step, no framework: open it in a current browser (Chrome 123, Safari 17.5, Firefox 126 or newer).
 
@@ -48,7 +48,7 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 2. It reads the brief and the code of every screen the feature touches, on every platform.
 3. It writes `docs/vrd/<feature>.html`. Ask again later to update the same page: one VRD per feature.
 
-**The idea, not the tickets.** A VRD sketches the idea, so the team agrees on it: the TL;DR, the journeys and the screens carry it. It has no tickets. Once the team agrees, the Work board splits easily into tickets: ask the agent to file them in your tracker.
+**The idea, not the tickets.** A VRD sketches the idea, so the team agrees on it: the TL;DR, the journeys and the screens carry it. It has no tickets and no build status. Once the team agrees, the All changes list splits easily into tickets: ask the agent to file them in your tracker.
 
 ## Example: Group order in Lunchbell
 
@@ -59,7 +59,7 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 | From the app | Becomes |
 | --- | --- |
 | `globals.css`, the button and card, the iOS and Android colors | The look of every screen in the VRD |
-| Today's screens: `RestaurantView.swift`, `GroupOrderSetupView.swift`, `CheckoutView.swift`, `RestaurantScreen.kt`, the web and tablet pages | "Built", "Partly built" and "Stays as today" on each screen |
+| Today's screens: `RestaurantView.swift`, `GroupOrderSetupView.swift`, `CheckoutView.swift`, `RestaurantScreen.kt`, the web and tablet pages | Each screen, drawn on today's real layout, with what changes on it |
 | The spec: problem, scope, decisions, questions | The TL;DR, the decision tiles, the questions |
 | Features the app has today: `CartStore.swift`, `OrdersView.swift`, the promo code in `CheckoutView.swift` | The overlaps: the cart, promo codes, Order again |
 
@@ -67,7 +67,7 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 
 **How to read it**, top to bottom:
 
-1. **TL;DR.** The feature in 4 lines. The status line says: 2 of 28 changes built, 3 overlaps with what we have, 3 open questions.
+1. **TL;DR.** The feature in 4 lines: why, what, in scope, not now.
 2. **Play the flow as.** Pick a person: the whole flow (12 screens), the host (Mia, 7), the guests (6) or the restaurant (1). The guests' journey starts in the team chat, goes to the web page, and ends with "What if Leo goes over €15?". The bar on top shows how far you are.
 
 ![Playing the flow as the guests: screen 2 of 6, Leo opens the link on the web, with what changes beside it](docs/play.png)
@@ -76,17 +76,19 @@ Installed as a Claude Code plugin, the command is `/vrd:vrd`. You can also just 
 
 ![The end of the guests' journey: "Journey done", then buttons to play the whole flow, the host or the restaurant next](docs/end.png)
 
-4. **The storyboard.** Every screen, in story order. The tabs pick a platform: Whole flow, Web, iOS, Android, Restaurant tablet. The bar under each tab shows how much is built. The team chat is another company's app, so it gets no tab. Click a screen to open it large, with what changes and its status.
+4. **The storyboard.** Every screen, in story order. The tabs pick a platform: Whole flow, Web, iOS, Android, Restaurant tablet. The team chat is another company's app, so it gets no tab. Click a screen to open it large, with what changes on it.
+
+![The storyboard: a tab per platform, then the screens in story order](docs/flow.png)
 5. **Overlaps with what we have.** The agent found 3 features the app already has that this one touches. Each has the plan for v1, or an open question for the review.
 
 ![Three overlaps: the cart and promo codes have a plan; Order again has an open question](docs/overlaps.png)
 
 6. **Decisions and open questions.** Small tiles and folds, not essays.
-7. **Work board.** Not on the page itself. The Work board button, or the "2 of 28 changes built" link, opens it: Done, Next and Later, with the changes from the screens grouped by platform. Click a line to open its screen.
+7. **All changes.** Not on the page itself. The All changes button opens it: every change from the screens, one column per platform, then the ideas for later. Click a line to open its screen.
 
-![The Work board: Done, Next and Later, with the changes from the screens grouped by platform](docs/work.png)
+![All changes: the changes from the screens, one column per platform, then Later](docs/changes.png)
 
-[examples/lunchbell/README.md](examples/lunchbell/README.md) shows which line of code made which status.
+[examples/lunchbell/README.md](examples/lunchbell/README.md) shows which line of code shaped which screen.
 
 ## Your design system
 
