@@ -1,9 +1,9 @@
 ---
 name: vrd
-description: Draw a VRD (Visual Requirements Doc), a one-page, pictures-first replacement for a PRD. It shows real screen mockups for every platform in story order, in the app's own look. Anyone can play the flow as each person, like a game, and see the features the app already has that the new one overlaps with. It sketches the idea, so it has no tickets and no build status: once the team agrees, its list of changes splits easily into tickets. Use when asked for a VRD, a storyboard, a visual spec or a visual PRD; to plan, review or explain a feature with pictures; or to update an existing VRD.
+description: "Draw a VRD (Visual Requirements Doc), a one-page, pictures-first replacement for a PRD. It shows real screen mockups for every platform in story order, in the app's own look. Anyone can play the flow as each person, like a game, and see the features the app already has that the new one overlaps with. It sketches the idea, so it has no tickets and no build status: once the team agrees, its list of changes splits easily into tickets. Use when asked for a VRD, a storyboard, a visual spec or a visual PRD; to plan, review or explain a feature with pictures; or to update an existing VRD."
 license: MIT
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
 ---
 
 # VRD: Visual Requirements Doc
@@ -47,17 +47,17 @@ The worked example in FEATURE (Lunchbell, "Group order") is made up. Replace it.
 - **Same page in every project.** Change only THEME, FEATURE and the `<title>` and description in `<head>`. Never edit the CSS, KIT or RENDER of a page: change the template in the skill, then run `sync`.
 - **Text fields are HTML.** `<i>` and `<code>` work. Wrap text copied from code in `esc()`, so `<DishRow>` shows and does not vanish: `` `Reuse ${esc("<DishRow>")} on the cart` ``. Role names, people and avatars are escaped for you.
 - Only the screens wear the app's look. The page around them stays neutral.
-- Mock data is made up. No real customer names, emails, tokens or secrets.
+- Mock data is made up. No real customer names or emails.
 
 ## Step 1: the app's look (once per project)
 
 If the project already has `docs/vrd/theme.js`, use it and go to step 2. Otherwise read the design system and write that file.
 
-1. Find the tokens. Look in:
+1. Find the design tokens: colors, fonts, corner radius, spacing. Look in:
    - Web: CSS custom properties (`:root`, `.dark`), Tailwind v4 `@theme` blocks, `tailwind.config.*`, shadcn `components.json` and the `globals.css` it names.
    - iOS: `*.xcassets/**/*.colorset/Contents.json` (light and dark), SwiftUI `Color`, `Font` and theme files.
    - Android: `res/values/colors.xml`, `res/values-night/`, `themes.xml`, Compose `Color.kt`, `Theme.kt`, `Type.kt`.
-   - Token files: `tokens.json`, `*.tokens.json`, Style Dictionary or Figma token exports.
+   - Design-token files: `tokens.json`, `*.tokens.json`, Style Dictionary or Figma design-token exports.
 2. Convert every color to `#RRGGBB`:
    - Android writes `#AARRGGBB`: drop the first 2 digits. `#FF2F7D4F` is `#2F7D4F`. CSS reads 8 digits as `#RRGGBBAA`, so a copied value turns into another color.
    - An iOS color set gives each channel as `0x2F`, as 0–255, or as 0–1. Multiply 0–1 values by 255.

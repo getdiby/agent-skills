@@ -1,0 +1,12 @@
+{
+  "name": "vrd",
+  "version": "0.7.1",
+  "description": "Draw a VRD instead of writing a PRD: real screens for every platform, in your app's own look. Play the flow as each person.",
+  "author": { "name": "getdiby", "url": "https://github.com/getdiby" },
+  "homepage": "https://github.com/getdiby/agent-skills",
+  "repository": "https://github.com/getdiby/agent-skills",
+  "license": "MIT",
+  "keywords": ["vrd", "prd", "spec", "requirements", "storyboard", "mockups", "design-system"],
+  "icon": "./.claude-plugin/icon.png",
+  "skills": "./skills/vrd"
+}
