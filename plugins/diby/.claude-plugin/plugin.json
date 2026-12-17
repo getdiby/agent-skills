@@ -1,0 +1,12 @@
+{
+  "name": "diby",
+  "version": "1.2.0",
+  "description": "Skills for the Diby connector: a weekly client review and a program builder for coaches, and a weekly review and a program builder for your own training in My Training.",
+  "author": { "name": "Kodelab d.o.o.", "email": "help@diby.io", "url": "https://diby.io" },
+  "homepage": "https://diby.io/mcp",
+  "privacyPolicyUrl": "https://diby.io/privacy",
+  "repository": "https://github.com/getdiby/agent-skills",
+  "license": "MIT",
+  "keywords": ["fitness coach", "personal trainer", "coaching", "clients", "training programs", "workouts", "my training"],
+  "icon": "./assets/logo.png"
+}

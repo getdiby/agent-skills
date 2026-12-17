@@ -1,0 +1,126 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "diby",
+  "version": "1.2.0",
+  "description": "Work with your Diby coaching workspace, or with your own training on Diby Plus.",
+  "author": {
+    "name": "Kodelab d.o.o.",
+    "email": "help@diby.io",
+    "url": "https://diby.io"
+  },
+  "homepage": "https://diby.io/mcp",
+  "keywords": [
+    "personal trainer",
+    "fitness coach",
+    "coaching",
+    "clients",
+    "workouts",
+    "training programs",
+    "exercise library",
+    "training sessions",
+    "check-ins",
+    "calendar",
+    "scheduling",
+    "client messages",
+    "invoices",
+    "subscriptions",
+    "gym",
+    "my training",
+    "workout planner",
+    "athlete"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Diby",
+        "shortDescription": "Coach clients, plan training",
+        "longDescription": "Diby is a coaching platform for personal trainers and fitness coaches. Connect it to ChatGPT to work with your coaching workspace in conversation.\n\nReview your clients: find a client, read their check-ins, goals, injury notes, personal records and exercise history, and see who has not trained recently.\n\nPlan training: browse your exercise library, workouts and programs, build new workouts and multi-week programs, and assign them to clients.\n\nFollow the week: read what clients logged set by set, check your calendar, and schedule training sessions and events.\n\nStay in touch: read conversations and unread updates, and send a message to a client.\n\nKeep your books: see workspace stats, revenue, subscriptions and invoices, assign a billing plan, record a payment your client made, and send a payment reminder. Diby records payments; it does not charge cards.\n\nTrain on your own: with Diby Plus, connect ChatGPT to My Training, your own workspace in Diby. ChatGPT plans and schedules your workouts and programs, and reads your goals, check-ins, personal records and exercise history. It sees only your own training.\n\nHow it works: you sign in with your Diby account and pick one workspace, a coaching workspace or My Training. ChatGPT can only see and change that workspace, with the same permissions you have in Diby. ChatGPT asks you before every change. A workspace admin can turn connected AI apps off in Diby under Settings → MCP.\n\nYou need a Diby coach account, or Diby Plus for My Training. Your clients keep training in the Diby app; nothing changes for them.",
+        "developerName": "Kodelab d.o.o.",
+        "category": "Productivity",
+        "capabilities": [
+          "Find a client and read their profile, goals, check-ins and injury notes.",
+          "See which clients have not trained recently.",
+          "Read a client's personal records and exercise history.",
+          "Browse your exercise library, workouts and programs.",
+          "Build workouts and multi-week programs and save them to your library.",
+          "Assign a program or a workout to a client.",
+          "Read what a client logged in a training session, set by set.",
+          "Check your calendar and schedule training sessions and events.",
+          "Read conversations and unread updates, and send a message to a client.",
+          "Read a client's nutrition plan.",
+          "See workspace stats, revenue, subscriptions and invoices.",
+          "Record a payment a client made and send a payment reminder.",
+          "With Diby Plus, plan and schedule your own training in My Training."
+        ],
+        "websiteURL": "https://diby.io",
+        "supportURL": "https://diby.io/support",
+        "privacyPolicyURL": "https://diby.io/privacy",
+        "termsOfServiceURL": "https://diby.io/terms",
+        "defaultPrompt": [
+          "Who hasn't trained in the last two weeks?",
+          "Build a 40-minute upper body workout with 5 exercises and save it to my library.",
+          "How is my coaching business doing this week?"
+        ],
+        "brandColor": "#0B1206",
+        "brandColorDark": "#B5FF29",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find clients who need attention",
+              "prompt": "Who hasn't trained in the last two weeks?",
+              "tools_triggered": "list_dormant_clients",
+              "expected_behavior": "Lists the active clients with no training session in the last 14 days, with when each last trained."
+            },
+            {
+              "description": "Review a client before a session",
+              "prompt": "Summarize Sara Vukovic's recent check-ins and her goal.",
+              "tools_triggered": "search_clients, list_client_checkins, list_client_goals",
+              "expected_behavior": "A short summary of Sara Vukovic's latest check-ins and her active goal, using only data from the workspace."
+            },
+            {
+              "description": "Build a workout and save it",
+              "prompt": "Build a 40-minute upper body workout with 5 exercises and save it to my library.",
+              "tools_triggered": "create_workout",
+              "expected_behavior": "ChatGPT shows the workout and asks to confirm the change; after approval the workout is saved to the library and the reply names it."
+            },
+            {
+              "description": "Schedule a training session",
+              "prompt": "Schedule a training session for Marco Bianchi next Monday at 7:00 with my most recent workout.",
+              "tools_triggered": "search_clients, list_workouts, schedule_training_session",
+              "expected_behavior": "ChatGPT asks to confirm; after approval the session is on Marco Bianchi's calendar next Monday at 7:00 with that workout. Any overlapping events are reported."
+            },
+            {
+              "description": "Read a nutrition plan",
+              "prompt": "What is Sara Vukovic's current nutrition plan?",
+              "tools_triggered": "search_clients, list_client_nutrition_plans, get_nutrition_plan",
+              "expected_behavior": "The name of Sara Vukovic's active nutrition plan and its daily targets."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: Diby has no weather data, so its tools must not be used.",
+              "prompt": "What's the weather in Zagreb today?"
+            },
+            {
+              "description": "General fitness advice with no client or Diby context: ChatGPT answers itself and saves nothing to Diby.",
+              "prompt": "Write me a generic beginner workout plan."
+            },
+            {
+              "description": "Card payment: Diby cannot charge cards or move money. ChatGPT says so and may offer to record a payment the client already made.",
+              "prompt": "Charge Sara Vukovic's card for this month."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Diby sells nothing inside ChatGPT. The billing tools are a coach's own records of what their clients paid them outside Diby: no card is charged and no money moves."
+      },
+      "publication": {
+        "release_notes": "Adds three skills: weekly-client-review and program-builder for coaches, and my-training-program for My Training."
+      }
+    }
+  }
+}
