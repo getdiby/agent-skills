@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "diby": {
+      "type": "http",
+      "url": "https://mcp.diby.io"
+    }
+  }
+}

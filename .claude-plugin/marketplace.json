@@ -26,6 +26,23 @@
         "mockups",
         "design-system"
       ]
+    },
+    {
+      "name": "diby",
+      "source": "./plugins/diby",
+      "description": "Skills for the Diby connector: a weekly client review and a program builder for coaches, and the same for your own training in My Training.",
+      "version": "1.2.0",
+      "license": "MIT",
+      "homepage": "https://diby.io/mcp",
+      "repository": "https://github.com/getdiby/agent-skills",
+      "category": "productivity",
+      "keywords": [
+        "fitness coach",
+        "personal trainer",
+        "coaching",
+        "training programs",
+        "my training"
+      ]
     }
   ]
 }
