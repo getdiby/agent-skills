@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "diby",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Work with your Diby coaching workspace, or with your own training on Diby Plus.",
   "author": {
     "name": "Kodelab d.o.o.",
