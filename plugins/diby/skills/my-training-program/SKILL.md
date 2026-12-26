@@ -45,7 +45,8 @@ the program, show it again before you save it.
 1. `create_program`: saves it to the user's library. Name what was saved.
 2. Ask again to start it: `assign_program` with `program_id` and `start_date` (the user's date, or today). This puts its workouts on the
    user's list.
-3. If it answers `already_assigned`, tell the user that a restart deletes their training sessions from this program, logged history
-   included. Use `restart: true` only after the user says yes to that.
+3. If it answers `already_assigned`, tell the user that a restart plans every workout again from the new start date: it
+   replaces their training sessions that have not started, and keeps the started and completed ones as history. Use `restart: true`
+   only after the user says yes to that.
 
 After each save, name what changed.

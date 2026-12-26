@@ -49,7 +49,8 @@ changes the program, show it again before you save it.
 
 1. `create_program`: saves it to the library as a draft. Name what was saved.
 2. Only if there is a client, ask again: `assign_program` with `client_id`, `program_id` and `start_date` (the coach's date, or today).
-3. If it answers `already_assigned`, tell the coach that a restart deletes the client's training sessions from this program, logged
-   history included. Use `restart: true` only after the coach says yes to that.
+3. If it answers `already_assigned`, tell the coach that a restart plans every workout again from the new start date: it
+   replaces the client's training sessions that have not started, and keeps the started and completed ones as history. Use
+   `restart: true` only after the coach says yes to that.
 
 After each save, name what changed.
